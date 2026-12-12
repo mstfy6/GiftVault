@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-9HpeIecRJ8AeDWxDz+y6gNXg0zUNvr8+b/BNR4Rk5E8=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-yz5EGoW3PtQghlJe/wflGDPVPnHhL65CBx6yxk/Sbtg=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -809,7 +809,7 @@ function printHTML(html) {
 /* ─────────────────────────── I18N ─────────────────────────── */
 const I18N = { fa: {
         app_name: 'گیفت والت', app_en: 'GiftVault', tagline: 'فروشگاه تخصصی گیفت‌کارت دیجیتال',
-        brand_auto_palette:'تنظیم خودکار رنگ‌ها از لوگو', brand_auto_palette_hint:'با فعال بودن این گزینه، رنگ اول، رنگ دوم و Accent از تصویر لوگو استخراج می‌شوند. تغییر دستی رنگ، حالت خودکار را خاموش می‌کند.', brand_auto_palette_error:'استخراج خودکار رنگ‌ها انجام نشد؛ رنگ‌ها را دستی تنظیم کنید.', brand_fit_hint:'لوگو همیشه کامل داخل کادر می‌ماند. برای جابه‌جایی بیشتر، اندازه لوگو را کمتر کنید.', brand_logo_tools:'ویرایش حرفه‌ای لوگو', brand_logo_reset:'بازنشانی تنظیمات لوگو', brand_remove_white:'حذف پس‌زمینه لوگو', brand_bg_color:'رنگ پس‌زمینه', brand_bg_detect:'تشخیص خودکار رنگ پس‌زمینه', brand_bg_sample:'برای انتخاب دقیق رنگ، روی پس‌زمینه تصویر اصلی کلیک کنید.', brand_bg_detect_error:'تشخیص رنگ ممکن نبود؛ رنگ را دستی انتخاب کنید.', brand_bg_sample_error:'این نقطه شفاف است؛ روی بخش رنگی کلیک کنید.', brand_white_tolerance:'حساسیت حذف رنگ', brand_remove_inner:'حذف رنگ مشابه در داخل لوگو', brand_white_help:'در حالت عادی فقط رنگ متصل به حاشیه حذف می‌شود. حساسیت بیشتر، طیف گسترده‌تری را حذف می‌کند. حذف رنگ داخلی ممکن است بخشی از خود لوگو را پاک کند.', brand_logo_empty:'پس از حذف پس‌زمینه چیزی از لوگو باقی نماند؛ حساسیت را کمتر کنید یا حذف پس‌زمینه را خاموش کنید.', brand_logo_color:'رنگ لوگو', brand_logo_original:'رنگ اصلی تصویر', brand_logo_accent:'هماهنگ با رنگ تأکیدی', brand_logo_custom:'رنگ دلخواه', brand_logo_size:'اندازه لوگو', brand_logo_x:'موقعیت افقی (راست/چپ)', brand_logo_y:'موقعیت عمودی (پایین/بالا)', brand_edit: 'ویرایش برند', brand_logo: 'تصویر پروفایل برند', brand_logo_choose: 'انتخاب تصویر', brand_logo_remove: 'حذف تصویر', brand_logo_loading: 'در حال آماده‌سازی تصویر…', brand_logo_hint: 'PNG، JPG یا WebP؛ حداکثر ۵ مگابایت. تصویر بدون برش به ۲۵۶×۲۵۶ تبدیل می‌شود.', brand_logo_invalid: 'تصویر معتبر نیست یا بیش از حد بزرگ است.', brand_color1: 'رنگ اول', brand_color2: 'رنگ دوم', brand_accent: 'رنگ تأکیدی', brand_colors_hint: 'دو رنگ اول پس‌زمینه کارت را می‌سازند؛ رنگ تأکیدی برای لوگوی پیش‌فرض، ارزش کارت و جلوه رنگی است.', brand_preview: 'پیش‌نمایش برند', product_price_invalid: 'قیمت تومان باید عدد صحیح نامنفی باشد؛ قیمت قبلی اختیاری است.', role_support: 'پشتیبانی', support_staff_panel: 'پنل پشتیبانی', support_ticket_search: 'جست‌وجوی عنوان تیکت یا نام کاربر', support_contacts: 'راه‌های ارتباطی پشتیبانی', support_telegram: 'آیدی تلگرام', support_whatsapp: 'شماره واتساپ', support_telegram_hint: 'آیدی با یا بدون @', support_whatsapp_hint: 'شماره بین‌المللی با + یا موبایل ایران', support_contacts_hint: 'برای حذف لینک، فیلد را خالی بگذارید و ذخیره کنید.', support_contact_invalid: 'آیدی تلگرام یا شماره واتساپ معتبر نیست.', support_ticket_closed: 'این تیکت بسته شده است.', role_developer: 'توسعه‌دهنده', users_management: "مدیریت کاربران", managed_search: "جست‌وجوی کاربران", managed_new: "کاربر جدید", managed_submit: "ساخت کاربر", managed_created: "حساب کاربر ساخته شد", managed_name_optional: "نام نمایشی (اختیاری)", managed_email_optional: "ایمیل (اختیاری)", demo_recovery_help: "در نسخهٔ آزمایشی، کد بازیابی حساب مشتری در همین صفحه نمایش داده می‌شود. ارسال ایمیل در نسخهٔ سروری با SMTP انجام می‌شود.", demo_recovery_unavailable: "بازیابی آزمایشی برای این ایمیل در دسترس نیست. از ایمیل ثبت‌شدهٔ حساب مشتری در همین مرورگر استفاده کنید.", demo_recovery_show: "نمایش کد آزمایشی", demo_recovery_ready: "کد آزمایشی در صفحه نمایش داده شد.", managed_inactive: "غیرفعال", username: "نام کاربری", username_or_email: "نام کاربری یا ایمیل", username_invalid: "نام کاربری باید ۳ تا ۳۲ نویسهٔ لاتین داشته باشد و با حرف یا عدد شروع شود.", username_used: "این نام کاربری قبلاً ثبت شده است.", managed_password_invalid: "رمز باید ۸ تا ۱۲۸ نویسه داشته باشد.", managed_name_invalid: "نام نمایشی حداکثر ۸۰ نویسه است.", nav_home: 'خانه', nav_shop: 'فروشگاه', nav_cats: 'دسته‌بندی‌ها', nav_brands: 'برندها', nav_guide: 'راهنمای خرید', nav_support: 'پشتیبانی', nav_docs: 'مستندات مهندسی',
+        brand_auto_palette:'تنظیم خودکار رنگ‌ها از لوگو', brand_auto_palette_hint:'با فعال بودن این گزینه، رنگ اول، رنگ دوم و Accent از تصویر لوگو استخراج می‌شوند. تغییر دستی رنگ، حالت خودکار را خاموش می‌کند.', brand_auto_palette_error:'استخراج خودکار رنگ‌ها انجام نشد؛ رنگ‌ها را دستی تنظیم کنید.', brand_fit_hint:'لوگو همیشه کامل داخل کادر می‌ماند. برای جابه‌جایی بیشتر، اندازه لوگو را کمتر کنید.', brand_logo_tools:'ویرایش حرفه‌ای لوگو', brand_logo_reset:'بازنشانی تنظیمات لوگو', brand_remove_white:'حذف پس‌زمینه لوگو', brand_bg_color:'رنگ پس‌زمینه', brand_bg_detect:'تشخیص خودکار رنگ پس‌زمینه', brand_bg_sample:'برای انتخاب دقیق رنگ، روی پس‌زمینه تصویر اصلی کلیک کنید.', brand_bg_detect_error:'تشخیص رنگ ممکن نبود؛ رنگ را دستی انتخاب کنید.', brand_bg_sample_error:'این نقطه شفاف است؛ روی بخش رنگی کلیک کنید.', brand_white_tolerance:'حساسیت حذف رنگ', brand_remove_inner:'حذف رنگ مشابه در داخل لوگو', brand_white_help:'در حالت عادی فقط رنگ متصل به حاشیه حذف می‌شود. حساسیت بیشتر، طیف گسترده‌تری را حذف می‌کند. حذف رنگ داخلی ممکن است بخشی از خود لوگو را پاک کند.', brand_logo_empty:'پس از حذف پس‌زمینه چیزی از لوگو باقی نماند؛ حساسیت را کمتر کنید یا حذف پس‌زمینه را خاموش کنید.', brand_logo_color:'رنگ لوگو', brand_logo_original:'رنگ اصلی تصویر', brand_logo_accent:'هماهنگ با رنگ تأکیدی', brand_logo_custom:'رنگ دلخواه', brand_logo_size:'اندازه لوگو', brand_logo_x:'موقعیت افقی (راست/چپ)', brand_logo_y:'موقعیت عمودی (پایین/بالا)', brand_edit: 'ویرایش برند', brand_logo: 'تصویر پروفایل برند', brand_logo_choose: 'انتخاب تصویر', brand_logo_remove: 'حذف تصویر', brand_logo_loading: 'در حال آماده‌سازی تصویر…', brand_logo_hint: 'SVG برداری (حداکثر ۲۲۰ کیلوبایت) یا PNG، JPG، WebP (حداکثر ۵ مگابایت). SVG بدون افت کیفیت حفظ می‌شود.', brand_logo_invalid: 'تصویر معتبر نیست یا بیش از حد بزرگ است.', brand_svg_invalid: 'SVG نامعتبر، بزرگ یا دارای عناصر پشتیبانی‌نشده است. از SVG ساده و بدون اسکریپت یا منابع خارجی استفاده کنید.', brand_svg_vector: 'SVG برداری — کیفیت اصلی حفظ می‌شود.', brand_svg_raster: 'حذف رنگ پس‌زمینه پیکسلی است؛ خروجی PNG می‌شود و SVG اصلی محفوظ می‌ماند.', brand_color1: 'رنگ اول', brand_color2: 'رنگ دوم', brand_accent: 'رنگ تأکیدی', brand_colors_hint: 'دو رنگ اول پس‌زمینه کارت را می‌سازند؛ رنگ تأکیدی برای لوگوی پیش‌فرض، ارزش کارت و جلوه رنگی است.', brand_preview: 'پیش‌نمایش برند', product_price_invalid: 'قیمت تومان باید عدد صحیح نامنفی باشد؛ قیمت قبلی اختیاری است.', role_support: 'پشتیبانی', support_staff_panel: 'پنل پشتیبانی', support_ticket_search: 'جست‌وجوی عنوان تیکت یا نام کاربر', support_contacts: 'راه‌های ارتباطی پشتیبانی', support_telegram: 'آیدی تلگرام', support_whatsapp: 'شماره واتساپ', support_telegram_hint: 'آیدی با یا بدون @', support_whatsapp_hint: 'شماره بین‌المللی با + یا موبایل ایران', support_contacts_hint: 'برای حذف لینک، فیلد را خالی بگذارید و ذخیره کنید.', support_contact_invalid: 'آیدی تلگرام یا شماره واتساپ معتبر نیست.', support_ticket_closed: 'این تیکت بسته شده است.', role_developer: 'توسعه‌دهنده', users_management: "مدیریت کاربران", managed_search: "جست‌وجوی کاربران", managed_new: "کاربر جدید", managed_submit: "ساخت کاربر", managed_created: "حساب کاربر ساخته شد", managed_name_optional: "نام نمایشی (اختیاری)", managed_email_optional: "ایمیل (اختیاری)", demo_recovery_help: "در نسخهٔ آزمایشی، کد بازیابی حساب مشتری در همین صفحه نمایش داده می‌شود. ارسال ایمیل در نسخهٔ سروری با SMTP انجام می‌شود.", demo_recovery_unavailable: "بازیابی آزمایشی برای این ایمیل در دسترس نیست. از ایمیل ثبت‌شدهٔ حساب مشتری در همین مرورگر استفاده کنید.", demo_recovery_show: "نمایش کد آزمایشی", demo_recovery_ready: "کد آزمایشی در صفحه نمایش داده شد.", managed_inactive: "غیرفعال", username: "نام کاربری", username_or_email: "نام کاربری یا ایمیل", username_invalid: "نام کاربری باید ۳ تا ۳۲ نویسهٔ لاتین داشته باشد و با حرف یا عدد شروع شود.", username_used: "این نام کاربری قبلاً ثبت شده است.", managed_password_invalid: "رمز باید ۸ تا ۱۲۸ نویسه داشته باشد.", managed_name_invalid: "نام نمایشی حداکثر ۸۰ نویسه است.", nav_home: 'خانه', nav_shop: 'فروشگاه', nav_cats: 'دسته‌بندی‌ها', nav_brands: 'برندها', nav_guide: 'راهنمای خرید', nav_support: 'پشتیبانی', nav_docs: 'مستندات مهندسی',
         search_ph: 'جست‌وجوی گیفت‌کارت… (مثلاً استیم، نتفلیکس)', search_all: 'مشاهده همه نتایج', account: 'حساب کاربری', login: 'ورود', logout: 'خروج', register: 'ثبت‌نام', dashboard: 'داشبورد من', admin_panel: 'پنل مدیریت', inventory_panel: 'پنل موجودی', cart: 'سبد خرید', wishlist: 'علاقه‌مندی‌ها', notifications: 'اعلان‌ها', mark_read: 'خواندن همه', no_notifs: 'اعلان جدیدی ندارید', theme: 'پوسته', language: 'زبان',
         hero_kicker: 'خرید آزمایشی · کد ساختگی · ذخیره در مرورگر', hero_t1: 'گیفت‌کارتِ', hero_t2: 'جهانِ دیجیتال', hero_t3: 'در چند ثانیه', hero_sub: 'از استیم و پلی‌استیشن تا نتفلیکس و اپل؛ یک کارت انتخاب کنید و بعد از پرداخت آزمایشی، کد نمونه را در داشبوردتان ببینید.', hero_search: 'دنبال چه گیفت‌کارتی می‌گردید؟',
         build_title: 'کارت هدیه‌ات را بساز', build_brand: 'برند', build_region: 'ریجن (منطقه فعال‌سازی)', build_amount: 'مبلغ کارت', build_qty: 'تعداد', build_gift: 'هدیه به دوست', gift_to: 'نام گیرنده', gift_msg: 'پیام هدیه (اختیاری)', gift_note: 'یادداشت هدیه', add_cart: 'افزودن به سبد', buy_now: 'خرید فوری', price: 'قیمت', face_value: 'ارزش کارت', region: 'ریجن', stock_available: 'موجود', stock_low: 'موجودی محدود', stock_out: 'ناموجود', only_x: 'فقط {n} عدد مانده', view_all: 'مشاهده همه', popular: 'محبوب‌ترین‌ها', featured: 'پیشنهاد ویژه گیفت والت', best_sellers: 'پرفروش‌ترین‌ها', offers: 'تخفیف‌های شب یلدا', yalda: 'کمپین یلدا ۱۴۰۵', ends_in: 'پایان تخفیف تا', d: 'روز', h: 'ساعت', m: 'دقیقه', s: 'ثانیه', brands_title: 'برندهای معتبر', cats_title: 'دسته‌بندی محصولات', how_title: 'خرید در ۴ گام ساده', faq_title: 'سؤالات متداول', support_title: 'همراه شما هستیم', support_sub: 'تیم پشتیبانی گیفت والت، هر روز هفته پاسخ‌گوی شماست.', contact_us: 'تماس با ما', about: 'درباره ما', privacy: 'حریم خصوصی', terms: 'قوانین و مقررات', footer_txt: 'گیفت والت؛ فروشگاه تخصصی گیفت‌کارت‌های دیجیتال با تحویل آنی، ضمانت اصالت کد و پشتیبانی فارسی. پروژه درس مهندسی نرم‌افزار — دانشگاه آزاد اسلامی.', quick_links: 'دسترسی سریع', customer_service: 'خدمات مشتریان', trust1: 'ضمانت اصالت کد', trust2: 'تحویل آنی پس از پرداخت', trust3: 'پرداخت امن', rights: '© ۱۴۰۵ گیفت والت — کلیه حقوق محفوظ است. (نسخه نمایشی آموزشی)',
@@ -824,7 +824,7 @@ const I18N = { fa: {
         reg_US: 'آمریکا', reg_GB: 'انگلستان', reg_EU: 'اروپا', reg_TR: 'ترکیه', reg_AE: 'امارات', reg_GLOBAL: 'گلوبال',
     }, en: {
         app_name: 'GiftVault', app_en: 'GiftVault', tagline: 'Digital gift card marketplace',
-        brand_auto_palette:'Auto-pick colors from logo', brand_auto_palette_hint:'When enabled, Color 1, Color 2 and Accent are extracted from the logo. Manual color changes disable automatic mode.', brand_auto_palette_error:'Could not extract colors; set them manually.', brand_fit_hint:'The entire logo stays inside the frame. Reduce logo size to allow more movement.', brand_logo_tools:'Advanced logo editor', brand_logo_reset:'Reset logo settings', brand_remove_white:'Remove logo background', brand_bg_color:'Background color', brand_bg_detect:'Auto-detect background color', brand_bg_sample:'Click the background in the original image to sample its exact color.', brand_bg_detect_error:'Could not detect the color; choose it manually.', brand_bg_sample_error:'This point is transparent; click a colored area.', brand_white_tolerance:'Color removal tolerance', brand_remove_inner:'Remove matching colors inside the logo', brand_white_help:'Normally only edge-connected matching colors are removed. Higher tolerance removes a wider range. Removing interior colors may erase parts of the logo.', brand_logo_empty:'No visible logo remains; reduce tolerance or disable background removal.', brand_logo_color:'Logo color', brand_logo_original:'Original image colors', brand_logo_accent:'Match accent color', brand_logo_custom:'Custom color', brand_logo_size:'Logo size', brand_logo_x:'Horizontal position (right/left)', brand_logo_y:'Vertical position (down/up)', brand_edit: 'Edit brand', brand_logo: 'Brand profile image', brand_logo_choose: 'Choose image', brand_logo_remove: 'Remove image', brand_logo_loading: 'Preparing image…', brand_logo_hint: 'PNG, JPG or WebP; up to 5 MB. Images are fitted into 256 × 256 without cropping.', brand_logo_invalid: 'Invalid or oversized image.', brand_color1: 'Color 1', brand_color2: 'Color 2', brand_accent: 'Accent', brand_colors_hint: 'The first two colors create the card gradient; the accent colors the default logo, face value and glow.', brand_preview: 'Brand preview', product_price_invalid: 'Toman prices must be nonnegative integers; old price is optional.', role_support: 'Support', support_staff_panel: 'Support panel', support_ticket_search: 'Search ticket subject or customer', support_contacts: 'Support contact channels', support_telegram: 'Telegram username', support_whatsapp: 'WhatsApp number', support_telegram_hint: 'Username with or without @', support_whatsapp_hint: 'International number with + or Iranian mobile', support_contacts_hint: 'Leave a field empty and save to remove the link.', support_contact_invalid: 'Invalid Telegram username or WhatsApp number.', support_ticket_closed: 'This ticket is closed.', role_developer: 'Developer', users_management: "User management", managed_search: "Search users", managed_new: "New user", managed_submit: "Create user", managed_created: "User account created", managed_name_optional: "Display name (optional)", managed_email_optional: "Email (optional)", demo_recovery_help: "In the demo, the recovery code for a customer account appears on this page. The server version sends email using SMTP.", demo_recovery_unavailable: "Demo recovery is unavailable for this address. Use the email of a customer account registered in this browser.", demo_recovery_show: "Show demo code", demo_recovery_ready: "The demo code is shown on the page.", managed_inactive: "Inactive", username: "Username", username_or_email: "Username or email", username_invalid: "Use 3 to 32 Latin characters and start with a letter or digit. Only letters, digits, dot, dash, and underscore are allowed.", username_used: "This username is already in use.", managed_password_invalid: "Use a password of 8 to 128 characters.", managed_name_invalid: "Display names can have up to 80 characters.", nav_home: 'Home', nav_shop: 'Shop', nav_cats: 'Categories', nav_brands: 'Brands', nav_guide: 'How to buy', nav_support: 'Support', nav_docs: 'Engineering Docs',
+        brand_auto_palette:'Auto-pick colors from logo', brand_auto_palette_hint:'When enabled, Color 1, Color 2 and Accent are extracted from the logo. Manual color changes disable automatic mode.', brand_auto_palette_error:'Could not extract colors; set them manually.', brand_fit_hint:'The entire logo stays inside the frame. Reduce logo size to allow more movement.', brand_logo_tools:'Advanced logo editor', brand_logo_reset:'Reset logo settings', brand_remove_white:'Remove logo background', brand_bg_color:'Background color', brand_bg_detect:'Auto-detect background color', brand_bg_sample:'Click the background in the original image to sample its exact color.', brand_bg_detect_error:'Could not detect the color; choose it manually.', brand_bg_sample_error:'This point is transparent; click a colored area.', brand_white_tolerance:'Color removal tolerance', brand_remove_inner:'Remove matching colors inside the logo', brand_white_help:'Normally only edge-connected matching colors are removed. Higher tolerance removes a wider range. Removing interior colors may erase parts of the logo.', brand_logo_empty:'No visible logo remains; reduce tolerance or disable background removal.', brand_logo_color:'Logo color', brand_logo_original:'Original image colors', brand_logo_accent:'Match accent color', brand_logo_custom:'Custom color', brand_logo_size:'Logo size', brand_logo_x:'Horizontal position (right/left)', brand_logo_y:'Vertical position (down/up)', brand_edit: 'Edit brand', brand_logo: 'Brand profile image', brand_logo_choose: 'Choose image', brand_logo_remove: 'Remove image', brand_logo_loading: 'Preparing image…', brand_logo_hint: 'Vector SVG (up to 220 KB) or PNG, JPG, WebP (up to 5 MB). SVG stays vector without quality loss.', brand_logo_invalid: 'Invalid or oversized image.', brand_svg_invalid: 'Invalid, oversized or unsupported SVG. Use a simple SVG without scripts or external resources.', brand_svg_vector: 'Vector SVG — original quality preserved.', brand_svg_raster: 'Background color removal is pixel-based; output is PNG while the original SVG is retained.', brand_color1: 'Color 1', brand_color2: 'Color 2', brand_accent: 'Accent', brand_colors_hint: 'The first two colors create the card gradient; the accent colors the default logo, face value and glow.', brand_preview: 'Brand preview', product_price_invalid: 'Toman prices must be nonnegative integers; old price is optional.', role_support: 'Support', support_staff_panel: 'Support panel', support_ticket_search: 'Search ticket subject or customer', support_contacts: 'Support contact channels', support_telegram: 'Telegram username', support_whatsapp: 'WhatsApp number', support_telegram_hint: 'Username with or without @', support_whatsapp_hint: 'International number with + or Iranian mobile', support_contacts_hint: 'Leave a field empty and save to remove the link.', support_contact_invalid: 'Invalid Telegram username or WhatsApp number.', support_ticket_closed: 'This ticket is closed.', role_developer: 'Developer', users_management: "User management", managed_search: "Search users", managed_new: "New user", managed_submit: "Create user", managed_created: "User account created", managed_name_optional: "Display name (optional)", managed_email_optional: "Email (optional)", demo_recovery_help: "In the demo, the recovery code for a customer account appears on this page. The server version sends email using SMTP.", demo_recovery_unavailable: "Demo recovery is unavailable for this address. Use the email of a customer account registered in this browser.", demo_recovery_show: "Show demo code", demo_recovery_ready: "The demo code is shown on the page.", managed_inactive: "Inactive", username: "Username", username_or_email: "Username or email", username_invalid: "Use 3 to 32 Latin characters and start with a letter or digit. Only letters, digits, dot, dash, and underscore are allowed.", username_used: "This username is already in use.", managed_password_invalid: "Use a password of 8 to 128 characters.", managed_name_invalid: "Display names can have up to 80 characters.", nav_home: 'Home', nav_shop: 'Shop', nav_cats: 'Categories', nav_brands: 'Brands', nav_guide: 'How to buy', nav_support: 'Support', nav_docs: 'Engineering Docs',
         search_ph: 'Search gift cards… (Steam, Netflix)', search_all: 'See all results', account: 'Account', login: 'Sign in', logout: 'Sign out', register: 'Sign up', dashboard: 'My dashboard', admin_panel: 'Admin panel', inventory_panel: 'Inventory panel', cart: 'Cart', wishlist: 'Wishlist', notifications: 'Notifications', mark_read: 'Mark all read', no_notifs: 'No new notifications', theme: 'Theme', language: 'Language',
         hero_kicker: 'Sandbox checkout · Synthetic codes · Browser storage', hero_t1: 'Gift cards for', hero_t2: 'your digital', hero_t3: 'world — in seconds', hero_sub: 'From Steam and PlayStation to Netflix and Apple. Choose a gift card and view a sample code in your dashboard after a simulated payment.', hero_search: 'Which gift card are you looking for?',
         build_title: 'Build your gift card', build_brand: 'Brand', build_region: 'Region (activation)', build_amount: 'Face value', build_qty: 'Quantity', build_gift: 'Send as a gift', gift_to: 'Recipient name', gift_msg: 'Gift message (optional)', gift_note: 'Gift note', add_cart: 'Add to cart', buy_now: 'Buy now', price: 'Price', face_value: 'Face value', region: 'Region', stock_available: 'In stock', stock_low: 'Low stock', stock_out: 'Out of stock', only_x: 'Only {n} left', view_all: 'View all', popular: 'Most popular', featured: 'GiftVault featured', best_sellers: 'Best sellers', offers: 'Yalda night deals', yalda: 'Yalda 1405 campaign', ends_in: 'Offers end in', d: 'days', h: 'hrs', m: 'min', s: 'sec', brands_title: 'Trusted brands', cats_title: 'Product categories', how_title: 'Buy in 4 simple steps', faq_title: 'FAQ', support_title: 'We are here for you', support_sub: 'The GiftVault support team answers you every day of the week.', contact_us: 'Contact us', about: 'About us', privacy: 'Privacy policy', terms: 'Terms & conditions', footer_txt: 'GiftVault — a specialized digital gift card store with instant delivery, genuine-code guarantee and Persian support. Software Engineering course project — Islamic Azad University.', quick_links: 'Quick links', customer_service: 'Customer service', trust1: 'Genuine code guarantee', trust2: 'Instant delivery after payment', trust3: 'Secure payment', rights: '© 2026 GiftVault — All rights reserved. (Educational demo)',
@@ -1096,7 +1096,92 @@ const dbArrays = ['brands', 'categories', 'products', 'variants', 'inventory', '
 const dbObjects = ['settings', 'session', 'carts', 'wishlists', 'notifications', 'resetTokens'];
 const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
 const rasterData = s => typeof s === 'string' && /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/i.test(s);
-const validBrandLogo = value => typeof value === 'string' && value.length <= 400000 && /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+const SVG_LOGO_PREFIX='data:image/svg+xml;base64,';
+const isVectorLogo=value=>typeof value==='string'&&value.length<=400000&&/^data:image\/svg\+xml;base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+const validBrandLogo = value => typeof value === 'string' && value.length <= 400000 && (/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)||isVectorLogo(value));
+const SVG_NS='http://www.w3.org/2000/svg';
+const svgLogoElements=new Set('svg g defs path rect circle ellipse line polyline polygon linearGradient radialGradient stop clipPath mask use symbol title desc text tspan'.split(' '));
+const svgLogoPaint=new Set('fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset opacity clip-path clip-rule mask color stop-color stop-opacity display visibility font-family font-size font-weight text-anchor dominant-baseline vector-effect paint-order'.split(' '));
+const svgLogoAttrs=new Set([...svgLogoPaint,...'id viewBox width height x y x1 y1 x2 y2 cx cy r rx ry fx fy fr d points transform gradientTransform gradientUnits spreadMethod offset clipPathUnits maskUnits maskContentUnits preserveAspectRatio href dx dy rotate textLength lengthAdjust'.split(' ')]);
+const svgLocalRef=value=>/^#[A-Za-z_][A-Za-z0-9_.:-]*$/.test(value);
+function svgLogoSafeValue(name,value){
+    const v=String(value).trim();
+    if(!v||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\\<>]/.test(v))return false;
+    if(name==='href')return svgLocalRef(v);
+    if(name==='id')return /^[A-Za-z_][A-Za-z0-9_.:-]*$/.test(v);
+    if(/url\s*\(/i.test(v))return ['fill','stroke','clip-path','mask'].includes(name)&&/^url\(\s*#[A-Za-z_][A-Za-z0-9_.:-]*\s*\)$/.test(v);
+    if(/(?:https?:|javascript:|data:|file:|@import|expression\s*\()/i.test(v))return false;
+    return !/[;{}]/.test(v);
+}
+function svgLogoStyle(value){
+    const entries=[];
+    for(const raw of String(value).split(';')){
+        if(!raw.trim())continue;
+        const i=raw.indexOf(':');if(i<1)throw Error('SVG style');
+        const name=raw.slice(0,i).trim(),v=raw.slice(i+1).trim();
+        if(!svgLogoPaint.has(name)||!svgLogoSafeValue(name,v))throw Error('SVG style');
+        entries.push([name,v]);
+    }
+    return entries;
+}
+function svgLogoViewBox(root){
+    const existing=root.getAttribute('viewBox');
+    if(existing){
+        const nums=existing.trim().split(/[\s,]+/).map(Number);
+        if(nums.length!==4||!nums.every(Number.isFinite)||nums[2]<=0||nums[3]<=0||nums.some(v=>Math.abs(v)>1e8))throw Error('SVG viewBox');
+        return nums.join(' ');
+    }
+    const length=value=>{const m=/^(\d+(?:\.\d+)?|\.\d+)(?:px)?$/.exec(value||'');return m?Number(m[1]):NaN;};
+    const w=length(root.getAttribute('width')),h=length(root.getAttribute('height'));
+    if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>1e8||h>1e8)throw Error('SVG dimensions');
+    return '0 0 '+w+' '+h;
+}
+function sanitizeBrandSvg(raw){
+    if(typeof raw!=='string'||raw.length>220000||/<!DOCTYPE|<!ENTITY/i.test(raw))throw Error('SVG size or declaration');
+    const doc=new DOMParser().parseFromString(raw,'image/svg+xml'),root=doc.documentElement;
+    if(!root||root.localName!=='svg'||(root.namespaceURI&&root.namespaceURI!==SVG_NS)||doc.getElementsByTagName('parsererror').length)throw Error('SVG XML');
+    const clean=document.implementation.createDocument(SVG_NS,'svg',null);
+    let count=0;
+    function copy(el,dest,depth){
+        if(++count>2500||depth>32||!svgLogoElements.has(el.localName)||(el.namespaceURI&&el.namespaceURI!==SVG_NS))throw Error('SVG unsupported element');
+        let inline=[];
+        for(const a of Array.from(el.attributes)){
+            const name=a.localName,v=a.value;
+            if(a.namespaceURI==='http://www.w3.org/2000/xmlns/'||a.name==='xmlns')continue;
+            if(a.name==='xml:space'||['version','baseProfile','class','role','aria-label','aria-hidden','focusable'].includes(name))continue;
+            if(name==='style'){inline=svgLogoStyle(v);continue;}
+            if((a.namespaceURI&&a.namespaceURI!=='http://www.w3.org/1999/xlink')||!svgLogoAttrs.has(name)||!svgLogoSafeValue(name,v))throw Error('SVG unsupported attribute');
+            dest.setAttribute(name,v.trim());
+        }
+        // Inline styles take precedence over presentation attributes; only safe properties are copied.
+        for(const [name,value] of inline)dest.setAttribute(name,value);
+        for(const child of Array.from(el.childNodes)){
+            if(child.nodeType===1){
+                if(child.localName==='metadata')continue;
+                const next=clean.createElementNS(SVG_NS,child.localName);copy(child,next,depth+1);dest.appendChild(next);
+            }else if(child.nodeType===3||child.nodeType===4){
+                if(['title','desc','text','tspan'].includes(el.localName))dest.appendChild(clean.createTextNode(child.nodeValue||''));
+                else if((child.nodeValue||'').trim())throw Error('SVG unexpected text');
+            }else if(child.nodeType!==8)throw Error('SVG unsupported node');
+        }
+    }
+    copy(root,clean.documentElement,0);
+    clean.documentElement.setAttribute('viewBox',svgLogoViewBox(root));
+    clean.documentElement.setAttribute('width','256');clean.documentElement.setAttribute('height','256');
+    clean.documentElement.setAttribute('preserveAspectRatio','xMidYMid meet');
+    const xml=new XMLSerializer().serializeToString(clean.documentElement);
+    const bytes=new TextEncoder().encode(xml);
+    let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    const result=SVG_LOGO_PREFIX+btoa(binary);
+    if(!isVectorLogo(result))throw Error('SVG encoded size');
+    return result;
+}
+function checkedBrandLogo(value){
+    if(!validBrandLogo(value))return '';
+    if(!isVectorLogo(value))return value;
+    try{const bytes=Uint8Array.from(atob(value.slice(SVG_LOGO_PREFIX.length)),c=>c.charCodeAt(0));return sanitizeBrandSvg(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}
+    catch{return '';}
+}
 const logoOptions = value => {
     const o = value || {};
     const bounded = (v, fallback, min, max) => Number.isFinite(v) ? Math.min(max,Math.max(min,Math.round(v))) : fallback;
@@ -1111,7 +1196,15 @@ function checkedDB(candidate) {
         || !Object.values(candidate.carts).every(c => Array.isArray(c?.items) && c.items.every(i => Number.isSafeInteger(i?.qty) && i.qty > 0)))
         throw new Error('Invalid demo data');
     if (!['toman','usd','eur'].includes(candidate.meta.currency)) candidate.meta.currency = 'toman';
-    for (const brand of candidate.brands) { if (!validBrandLogo(brand.logo)) delete brand.logo; if (!validBrandLogo(brand.logoSource)) delete brand.logoSource; if (brand.logoStyle) brand.logoStyle=logoOptions(brand.logoStyle); }
+    const logoCache=new Map();
+    for(const brand of candidate.brands){
+        for(const key of ['logo','logoSource']){
+            const value=brand[key];
+            if(!logoCache.has(value))logoCache.set(value,checkedBrandLogo(value));
+            const checked=logoCache.get(value);if(checked)brand[key]=checked;else delete brand[key];
+        }
+        if(brand.logoStyle)brand.logoStyle=logoOptions(brand.logoStyle);
+    }
     candidate.meta.shots = candidate.meta.shots.filter(sh => rasterData(sh?.data)).slice(0, 20);
     return ensureDeveloper(candidate);
 }
@@ -2109,9 +2202,14 @@ function logoPlacement(size, options) {
 function BrandMark({ b, s = 26 }) {
     if (!b) return React.createElement(Icon,{n:'gift',s});
     if (validBrandLogo(b.logo)) {
-        const p=logoPlacement(s,b.logoStyle);
+        const p=logoPlacement(s,b.logoStyle),o=logoOptions(b.logoStyle);
+        const box={position:'absolute',left:p.left,top:p.top,width:p.side,height:p.side};
+        const tint=isVectorLogo(b.logo)&&!o.removeWhite&&o.colorMode!=='original';
+        const color=o.colorMode==='accent'&&/^#[0-9a-f]{6}$/i.test(b.ac)?b.ac:o.color;
+        const mask='url("'+b.logo+'")';
         return React.createElement('span',{style:{position:'relative',display:'inline-block',width:s,height:s,flexShrink:0}},
-            React.createElement('img',{src:b.logo,alt:'',draggable:false,style:{position:'absolute',left:p.left,top:p.top,width:p.side,height:p.side,objectFit:'contain'}}));
+            tint?React.createElement('span',{'aria-hidden':true,style:{...box,backgroundColor:color,maskImage:mask,WebkitMaskImage:mask,maskSize:'contain',WebkitMaskSize:'contain',maskRepeat:'no-repeat',WebkitMaskRepeat:'no-repeat',maskPosition:'center',WebkitMaskPosition:'center'}}):
+            React.createElement('img',{src:b.logo,alt:'',draggable:false,style:{...box,objectFit:'contain'}}));
     }
     const a = b.ac;
     const M = {
@@ -4004,8 +4102,17 @@ function TomanPriceInput({ value, onValue, label, placeholder }) {
     });
 }
 async function readBrandLogo(file) {
-    if (!file || !['image/png','image/jpeg','image/webp'].includes(file.type) || file.size <= 0 || file.size > 5 * 1024 * 1024)
-        throw t('brand_logo_invalid');
+    if(!file||file.size<=0||file.size>5*1024*1024)throw t('brand_logo_invalid');
+    if(file.type==='image/svg+xml'||(/\.svg$/i.test(file.name||'')&&(!file.type||file.type==='application/octet-stream'))){
+        if(file.size>220000)throw t('brand_svg_invalid');
+        try{
+            const data=sanitizeBrandSvg(await file.text());
+            const image=new Image();
+            await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=data;});
+            return data;
+        }catch(e){throw t('brand_svg_invalid');}
+    }
+    if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw t('brand_logo_invalid');
     const url = URL.createObjectURL(file);
     try {
         const image = new Image();
@@ -4066,7 +4173,7 @@ function tintLogo(pixels,color) {
 async function processBrandLogo(source, options, accent) {
     if (!validBrandLogo(source)) throw t('brand_logo_invalid');
     const o=logoOptions(options);
-    if(!o.removeWhite && o.colorMode==='original')return source;
+    if(!o.removeWhite && (o.colorMode==='original'||isVectorLogo(source)))return source;
     const img=new Image();
     await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=source;});
     const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
@@ -4216,7 +4323,7 @@ function BrandEditor({ initial, onClose }) {
                 React.createElement(Field,{label:t('p_name_en')},React.createElement("input",{className:"input ltr",dir:"ltr",value:draft.nameEn,onChange:e=>set('nameEn',e.target.value)}))),
             React.createElement(Field,{label:t('brand_logo'),hint:t('brand_logo_hint')},
                 React.createElement("div",{className:"flex items-center gap-3 flex-wrap"},
-                    React.createElement("label",{className:"btn btn-soft btn-sm cursor-pointer"},busy?t('brand_logo_loading'):t('brand_logo_choose'),React.createElement("input",{type:"file",className:"hidden",accept:"image/png,image/jpeg,image/webp",disabled:busy,onChange:upload})),
+                    React.createElement("label",{className:"btn btn-soft btn-sm cursor-pointer"},busy?t('brand_logo_loading'):t('brand_logo_choose'),React.createElement("input",{type:"file",className:"hidden",accept:"image/png,image/jpeg,image/webp,image/svg+xml,.svg",disabled:busy,onChange:upload})),
                     source&&React.createElement(Btn,{kind:"ghost",sm:true,disabled:busy,onClick:()=>{paletteRequest.current++;bgRequest.current++;setBgBusy(false);setPaletteBusy(false);setDraft(c=>({...c,logo:'',logoSource:'',logoStyle:logoOptions()}));setError('');}},t('brand_logo_remove')))),
             React.createElement("label",{className:"flex items-center gap-2 text-sm font-bold cursor-pointer"},
                 React.createElement("input",{type:"checkbox",checked:draft.autoPalette,disabled:busy,onChange:e=>togglePalette(e.target.checked),style:{accentColor:'var(--vio)',width:17,height:17}}),t('brand_auto_palette')),
@@ -4239,6 +4346,7 @@ function BrandEditor({ initial, onClose }) {
                 React.createElement(BrandColorReveal,{open:o.colorMode==='custom'},React.createElement("input",{type:"color",className:"input !p-1 h-10",value:o.color,onChange:e=>changeOption('color',e.target.value),"aria-label":t('brand_logo_color')})),
                 React.createElement("div",{className:"grid sm:grid-cols-3 gap-3"},slider('scale','brand_logo_size',50,180,'%'),slider('x','brand_logo_x',-40,40,'%'),slider('y','brand_logo_y',-40,40,'%')),
                 React.createElement("p",{className:"text-xs text-muted"},t('brand_fit_hint'))),
+            isVectorLogo(source)&&React.createElement("p",{className:"text-xs text-muted",role:"status"},t(o.removeWhite?'brand_svg_raster':'brand_svg_vector')),
             React.createElement(Field,{label:t('brand_preview')},preview),
             (pending||paletteBusy)&&React.createElement("p",{className:"text-xs text-muted",role:"status"},t('brand_logo_loading')),
             (error||current?.error)&&React.createElement("p",{className:"text-sm text-red",role:"alert"},error||current.error)));
