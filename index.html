@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-NX8kx1lIUIQuhCWSHziAwiV8J6cRwdbHJse9JtV3JsY=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-YN+GHAAaECMbJOc2x0tTrZg1orlaS3lAqlISYKyDgRE=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -1229,7 +1229,7 @@ function BrowserNotice(){
         error:['ذخیره انجام نشد. فضای مرورگر را بررسی کنید.','Not saved. Check free browser storage.']
     };
     return React.createElement('div',{className:'gv-note',role:'note'},
-        React.createElement('span',null,fa?'نسخهٔ آموزشی با پرداخت و کدهای ساختگی. اطلاعات واقعی وارد نکنید.':'Educational demo with simulated payments and codes. Use fictional data only.'),
+
         React.createElement('span',{'data-save-state':state,role:normal?'status':'alert',className:'gv-state '+(normal?'':'bad')},
             React.createElement(Icon,{n:'database',s:14}),labels[state]?.[fa?0:1]));
 }
