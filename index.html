@@ -2670,11 +2670,13 @@ function Navbar({ route }) {
     const navRef = useRef(null);
     useClickOutside(navRef, () => setOpenMenu(null));
     useEffect(() => { const f = () => setScrolled(window.scrollY > 10); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f); }, []);
-    useEffect(() => { setMobile(false); setOpenMenu(null); }, [route.path]);
+    useEffect(() => { setMobile(false); setOpenMenu(null); }, [route.path, route.params.toString()]);
     const totals = S.cart.totals();
     const notifs = u ? (db.notifications[u.id] || []) : [];
     const unread = notifs.filter(n => !n.read).length;
     const sugg = dq.trim() ? S.catalog.search(dq).slice(0, 5) : [];
+    const categoryActive = route.path === '/catalog' && Boolean(route.params.get('cat'));
+    const navActive = to => to === '/catalog' ? route.path === '/catalog' && !categoryActive : route.path === to || (to !== '/' && route.path.startsWith(to + '/'));
     const nav = [['/', t('nav_home')], ['/catalog', t('nav_shop')], ['/support', t('nav_support')]];
     if (canViewDocs())
         nav.push(['/docs', t('nav_docs')]);
@@ -2691,12 +2693,12 @@ function Navbar({ route }) {
             React.createElement("div", { className: "max-w-7xl mx-auto px-4 h-[68px] flex items-center gap-4", ref: navRef },
                 React.createElement(Logo, null),
                 React.createElement("nav", { className: "hidden lg:flex items-center gap-5 ms-2" },
-                    nav.map(([to, label]) => React.createElement("a", { key: to, href: '#' + to, className: cx('navlink', (route.path === to || (to !== '/' && route.path.startsWith(to))) && 'on') }, label)),
+                    nav.map(([to, label]) => React.createElement("a", { key: to, href: '#' + to, className: cx('navlink', navActive(to) && 'on') }, label)),
                     React.createElement("div", { className: "relative" },
-                        React.createElement("button", { type: "button", className: cx('navlink flex items-center gap-1', route.path === '/catalog' && 'on'), onClick: () => setOpenMenu(openMenu === 'cats' ? null : 'cats') },
+                        React.createElement("button", { type: "button", className: cx('navlink flex items-center gap-1', categoryActive && 'on'), onClick: () => setOpenMenu(openMenu === 'cats' ? null : 'cats') },
                             t('nav_cats'),
                             React.createElement(Icon, { n: "chevD", s: 13 })),
-                        openMenu === 'cats' && React.createElement("div", { className: "dd !min-w-[260px] p-2" }, db.categories.map(c => React.createElement("a", { key: c.id, href: '#/catalog?cat=' + c.id, className: "dd-item rounded-lg" },
+                        openMenu === 'cats' && React.createElement("div", { className: "dd !min-w-[260px] p-2" }, db.categories.map(c => React.createElement("a", { key: c.id, href: '#/catalog?cat=' + c.id, onClick: () => setOpenMenu(null), className: "dd-item rounded-lg" },
                             React.createElement("span", { className: "w-7 h-7 rounded-lg flex items-center justify-center text-white shrink-0", style: { background: `linear-gradient(135deg,${c.g[0]},${c.g[1]})` } },
                                 React.createElement(Icon, { n: c.icon, s: 14 })),
                             L(c, 'name'),
@@ -2785,8 +2787,8 @@ function Navbar({ route }) {
                         React.createElement("input", { className: "input !ps-10", placeholder: t('search_ph'), value: q, onChange: e => setQ(e.target.value) }),
                         React.createElement("span", { className: "absolute start-3.5 top-1/2 -translate-y-1/2 text-muted" },
                             React.createElement(Icon, { n: "search", s: 16 }))),
-                    nav.map(([to, label]) => React.createElement("a", { key: to, href: '#' + to, className: "dd-item rounded-lg font-bold" }, label)),
-                    React.createElement("div", { className: "grid grid-cols-3 gap-1.5 pt-2" }, db.categories.map(c => React.createElement("a", { key: c.id, href: '#/catalog?cat=' + c.id, className: "panel2 p-2 text-center text-[.7rem] font-bold" },
+                    nav.map(([to, label]) => React.createElement("a", { key: to, href: '#' + to, onClick: () => setMobile(false), className: cx('dd-item rounded-lg font-bold', navActive(to) && 'bg-vio/10 text-vio2') }, label)),
+                    React.createElement("div", { className: "grid grid-cols-3 gap-1.5 pt-2" }, db.categories.map(c => React.createElement("a", { key: c.id, href: '#/catalog?cat=' + c.id, onClick: () => setMobile(false), className: cx('panel2 p-2 text-center text-[.7rem] font-bold', categoryActive && route.params.get('cat') === String(c.id) && 'text-vio2 !border-vio') },
                         React.createElement("span", { className: "block mx-auto mb-1 w-7 h-7 rounded-lg flex items-center justify-center text-white", style: { background: `linear-gradient(135deg,${c.g[0]},${c.g[1]})` } },
                             React.createElement(Icon, { n: c.icon, s: 13 })),
                         L(c, 'name')))),
