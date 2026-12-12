@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-YN+GHAAaECMbJOc2x0tTrZg1orlaS3lAqlISYKyDgRE=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-dQBOPesxNyFbTig1J7perJU8uGb7PmSxW27tnDtg1W4=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -1496,7 +1496,7 @@ S.cart = {
         let discount = 0, cp = null;
         if (c.coupon) {
             cp = db.coupons.find(x => x.code === c.coupon);
-            if (cp && cp.active && new Date(cp.expiresAt) > new Date() && subtotal >= (cp.minTotal || 0) && cp.used < cp.maxUses)
+            if (couponOpen(cp) && subtotal >= (cp.minTotal || 0) && cp.used < cp.maxUses)
                 discount = cp.type === 'percent' ? Math.floor(subtotal * cp.value / 100) : Math.min(cp.value, subtotal);
             else {
                 cp = null;
@@ -1505,13 +1505,23 @@ S.cart = {
         return { subtotal, discount, total: subtotal - discount, coupon: cp, count: c.items.reduce((s, i) => s + i.qty, 0) };
     }
 };
+const campaignText = (fa,en) => db.meta.lang === 'fa' ? fa : en;
+const couponTime = value => value ? Date.parse(value) : NaN;
+const validCouponWindow = cp => Number.isFinite(couponTime(cp.expiresAt)) && (!cp.startsAt || (Number.isFinite(couponTime(cp.startsAt)) && couponTime(cp.startsAt) < couponTime(cp.expiresAt)));
+const couponOpen = (cp, now = Date.now()) => !!cp && !!cp.active && validCouponWindow(cp) && (!cp.startsAt || couponTime(cp.startsAt) <= now) && now < couponTime(cp.expiresAt);
+const selectedCampaign = () => db.coupons.find(cp => cp.code === (db.settings.campaignCode ?? 'YALDA25'));
+const liveCampaign = (now = Date.now()) => { const cp = selectedCampaign(); return couponOpen(cp, now) && cp.used < cp.maxUses ? cp : null; };
+const campaignInput = value => Number.isFinite(couponTime(value)) ? new Date(couponTime(value) + 210 * 60000).toISOString().slice(0,16) : '';
+const campaignISO = value => value && Number.isFinite(Date.parse(value + ':00+03:30')) ? new Date(value + ':00+03:30').toISOString() : '';
 S.coupons = {
     validate(code, subtotal) {
         const cp = db.coupons.find(x => x.code.toUpperCase() === enDigits(String(code)).trim().toUpperCase());
         if (!cp || !cp.active)
             throw t('coupon_invalid');
-        if (new Date(cp.expiresAt) < new Date())
+        if (!validCouponWindow(cp) || couponTime(cp.expiresAt) <= Date.now())
             throw t('coupon_expired');
+        if (cp.startsAt && couponTime(cp.startsAt) > Date.now())
+            throw campaignText('زمان شروع کمپین هنوز نرسیده است.','This campaign has not started yet.');
         if (cp.used >= cp.maxUses)
             throw t('coupon_invalid');
         if (subtotal < (cp.minTotal || 0))
@@ -1519,7 +1529,7 @@ S.coupons = {
         return cp;
     },
     save(cp) { const me = session(); if (!me || me.role !== 'admin')
-        throw t('access_denied'); const i = db.coupons.findIndex(x => x.code === cp.code); if (i >= 0)
+        throw t('access_denied'); if (!validCouponWindow(cp)) throw campaignText('تاریخ پایان باید بعد از تاریخ شروع باشد.','End time must be after start time.'); const i = db.coupons.findIndex(x => x.code === cp.code); if (i >= 0)
         db.coupons[i] = cp;
     else
         db.coupons.push(cp); audit('coupon_save', cp.code); commit(); },
@@ -1938,7 +1948,7 @@ S.wishlist = {
         w.push(pid); commit(); return i < 0; }
 };
 S.settings = { save(patch) { const me = session(); if (!me || me.role !== 'admin')
-        throw t('access_denied'); Object.assign(db.settings, patch); audit('settings_update', Object.keys(patch).join(', ')); commit(); } };
+        throw t('access_denied'); if (patch.campaignCode !== undefined && (patch.campaignCode !== (db.settings.campaignCode ?? 'YALDA25') || patch.announceFa !== db.settings.announceFa || patch.announceEn !== db.settings.announceEn)) db.meta.announceHide = false; Object.assign(db.settings, patch); audit('settings_update', Object.keys(patch).join(', ')); commit(); } };
 /* ─────────────────────────── ICONS ─────────────────────────── */
 const IC = {
     search: 'M21 21l-4.3-4.3|M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', cart: 'M8 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2z|M19 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2z|M2 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 7H6',
@@ -2414,7 +2424,7 @@ function Navbar({ route }) {
         setOpenMenu(null);
     } };
     return React.createElement(React.Fragment, null,
-        !db.meta.announceHide && React.createElement("div", { className: "relative z-40 text-center text-[.75rem] font-semibold py-2 px-8 text-white", style: { background: 'linear-gradient(90deg,#7c3aed,#4f46e5,#2563eb)' } },
+        !db.meta.announceHide && liveCampaign() && React.createElement("div", { className: "relative z-40 text-center text-[.75rem] font-semibold py-2 px-8 text-white", style: { background: 'linear-gradient(90deg,#7c3aed,#4f46e5,#2563eb)' } },
             React.createElement("a", { href: "#/catalog?offer=1" }, db.meta.lang === 'fa' ? db.settings.announceFa : db.settings.announceEn),
             React.createElement("button", { type: "button", className: "absolute end-2 top-1/2 -translate-y-1/2 opacity-80 hover:opacity-100", onClick: () => { db.meta.announceHide = true; commit(); }, "aria-label": t('close') },
                 React.createElement(Icon, { n: "x", s: 14 }))),
@@ -2629,7 +2639,7 @@ function CompareBar() {
                             ps.map(p => React.createElement("td", { key: p.id, className: "num" }, p.offerPercent ? fmtNum(p.offerPercent) + '٪' : '—'))))))));
 }
 /* ─────────────────────────── HOME ─────────────────────────── */
-function yaldaTarget() { const y = new Date('2026-12-21T18:00:00+03:30').getTime(); return y > Date.now() ? y : Date.now() + 3 * DAY; }
+function campaignTarget() { return couponTime(liveCampaign()?.expiresAt); }
 function Countdown({ target, big }) {
     const [, tick] = useReducer(x => x + 1, 0);
     useEffect(() => { const id = setInterval(tick, 1000); return () => clearInterval(id); }, []);
@@ -2718,6 +2728,7 @@ function HeroBuilder() {
 }
 function Home() {
     const ref = useReveal();
+    const campaign = liveCampaign();
     const statsRef = useRef(null);
     const [statsIn, setStatsIn] = useState(false);
     useEffect(() => { const el = statsRef.current; if (!el)
@@ -2778,11 +2789,11 @@ function Home() {
                         React.createElement("span", { className: "absolute start-4 top-1/2 -translate-y-1/2 text-vio2" },
                             React.createElement(Icon, { n: "search", s: 19 })),
                         React.createElement("button", { type: "submit", className: "btn btn-p btn-sm absolute end-2 top-1/2 -translate-y-1/2" }, t('nav_shop'))),
-                    React.createElement("div", { className: "mt-6 flex items-center gap-3 flex-wrap rv", style: { transitionDelay: '320ms' } },
+                    campaign && React.createElement("div", { className: "mt-6 flex items-center gap-3 flex-wrap" },
                         React.createElement("span", { className: "chip !bg-mag/10 !text-mag !border-mag/40" },
                             React.createElement(Icon, { n: "sparkles", s: 12 }),
-                            t('yalda')),
-                        React.createElement(Countdown, { target: yaldaTarget() })),
+                            campaignText('کمپین', 'Campaign') + ' · ' + campaign.code),
+                        React.createElement(Countdown, { target: campaignTarget() })),
                     React.createElement("div", { ref: statsRef, className: "mt-8 grid grid-cols-4 gap-3 max-w-lg rv", style: { transitionDelay: '400ms' } }, [[c1, db.meta.lang === 'fa' ? 'مشتری فعال' : 'Active customers'], [c2, db.meta.lang === 'fa' ? 'کد تحویل‌شده' : 'Codes delivered'], [c3, db.meta.lang === 'fa' ? 'برند معتبر' : 'Trusted brands'], [c4, db.meta.lang === 'fa' ? '٪ رضایت' : '% satisfaction']].map(([v, l], i) => React.createElement("div", { key: i, className: "text-center" },
                         React.createElement("div", { className: "font-black text-lg md:text-xl text-transparent bg-clip-text num", style: { backgroundImage: 'linear-gradient(120deg,#a78bfa,#38bdf8)' } },
                             fmtInt(v),
@@ -2811,11 +2822,11 @@ function Home() {
                         React.createElement("div", { className: "flex items-center gap-2" },
                             React.createElement(Icon, { n: "tag", s: 20, c: "text-mag" }),
                             React.createElement("h2", { className: "h-sec" }, t('offers'))),
-                        React.createElement("p", { className: "text-sm text-muted mt-1" },
+                        campaign && React.createElement("p", { className: "text-sm text-muted mt-1" },
                             t('ends_in'),
                             " \u00B7 ",
-                            React.createElement("span", { className: "chip !text-mag !border-mag/40 num" }, "YALDA25"))),
-                    React.createElement(Countdown, { target: yaldaTarget(), big: true })),
+                            React.createElement("span", { className: "chip !text-mag !border-mag/40 num" }, campaign.code))),
+                    campaign && React.createElement(Countdown, { target: campaignTarget(), big: true })),
                 React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative" }, offers.map((p, i) => React.createElement(ProductCard, { key: p.id, p: p, delay: i * 70 }))))),
         React.createElement("section", { className: "max-w-7xl mx-auto px-4 mt-14" },
             React.createElement(SectionHead, { title: t('featured'), icon: "star", to: "/catalog?sort=popular" }),
@@ -4205,7 +4216,7 @@ function AdminPage({ params }) {
                                 React.createElement("td", { className: "text-[.7rem]" }, fmtDateTime(p.createdAt)))))))),
                 mod === 'customers' && React.createElement(UserManagementPanel, null),
                 mod === 'coupons' && React.createElement("div", { className: "space-y-4" },
-                    React.createElement(Btn, { kind: "p", sm: true, icon: "plus", onClick: () => setCouponEdit({ code: '', type: 'percent', value: 10, maxUses: 100, used: 0, expiresAt: new Date(Date.now() + 30 * DAY).toISOString(), active: true, minTotal: 0 }) }, t('add_coupon')),
+                    React.createElement(Btn, { kind: "p", sm: true, icon: "plus", onClick: () => setCouponEdit({ code: '', type: 'percent', value: 10, maxUses: 100, used: 0, startsAt: '', expiresAt: new Date(Date.now() + 30 * DAY).toISOString(), active: true, minTotal: 0 }) }, t('add_coupon')),
                     React.createElement("div", { className: "panel overflow-x-auto" },
                         React.createElement("table", { className: "tbl" },
                             React.createElement("thead", null,
@@ -4215,7 +4226,8 @@ function AdminPage({ params }) {
                                     React.createElement("th", null, t('coupon_value')),
                                     React.createElement("th", null, t('used')),
                                     React.createElement("th", null, t('min_total')),
-                                    React.createElement("th", null, t('expires')),
+                                    React.createElement("th", null, campaignText('شروع کمپین','Campaign starts')),
+                                    React.createElement("th", null, campaignText('پایان کمپین','Campaign ends')),
                                     React.createElement("th", null, t('active')),
                                     React.createElement("th", null))),
                             React.createElement("tbody", null, db.coupons.map(cp => React.createElement("tr", { key: cp.code },
@@ -4227,7 +4239,8 @@ function AdminPage({ params }) {
                                     "/",
                                     fmtNum(cp.maxUses)),
                                 React.createElement("td", { className: "num text-[.72rem]" }, cp.minTotal ? money(cp.minTotal) : '—'),
-                                React.createElement("td", { className: "text-[.72rem]" }, fmtDate(cp.expiresAt)),
+                                React.createElement("td", { className: "text-[.72rem]" }, cp.startsAt && Number.isFinite(couponTime(cp.startsAt)) ? fmtDateTime(cp.startsAt) : campaignText('فوری','Immediately')),
+                                React.createElement("td", { className: "text-[.72rem]" }, Number.isFinite(couponTime(cp.expiresAt)) ? fmtDateTime(cp.expiresAt) : '—'),
                                 React.createElement("td", null,
                                     React.createElement(Toggle, { on: cp.active, onChange: v => { cp.active = v; commit(); } })),
                                 React.createElement("td", null,
@@ -4300,7 +4313,7 @@ function AdminPage({ params }) {
                 React.createElement(Btn, { kind: "p", sm: true, onClick: () => { if (!couponEdit.code.trim()) {
                         err(t('name_req'));
                         return;
-                    } S.coupons.save({ ...couponEdit, code: couponEdit.code.toUpperCase().trim(), value: parseNum(couponEdit.value), maxUses: parseNum(couponEdit.maxUses), minTotal: parseNum(couponEdit.minTotal) }); setCouponEdit(null); ok(t('saved')); } }, t('save'))) },
+                    } try { S.coupons.save({ ...couponEdit, code: couponEdit.code.toUpperCase().trim(), value: parseNum(couponEdit.value), maxUses: parseNum(couponEdit.maxUses), minTotal: parseNum(couponEdit.minTotal) }); setCouponEdit(null); ok(t('saved')); } catch(e) { err(String(e)); } } }, t('save'))) },
             React.createElement("div", { className: "grid grid-cols-2 gap-3" },
                 React.createElement(Field, { label: t('coupon_code') },
                     React.createElement("input", { className: "input ltr", dir: "ltr", value: couponEdit.code, onChange: e => setCouponEdit({ ...couponEdit, code: e.target.value }) })),
@@ -4314,8 +4327,10 @@ function AdminPage({ params }) {
                     React.createElement("input", { className: "input num", value: couponEdit.maxUses, onChange: e => setCouponEdit({ ...couponEdit, maxUses: e.target.value }) })),
                 React.createElement(Field, { label: t('min_total') },
                     React.createElement("input", { className: "input num", value: couponEdit.minTotal, onChange: e => setCouponEdit({ ...couponEdit, minTotal: e.target.value }) })),
-                React.createElement(Field, { label: t('expires') },
-                    React.createElement("input", { className: "input ltr", dir: "ltr", type: "date", value: couponEdit.expiresAt.slice(0, 10), onChange: e => setCouponEdit({ ...couponEdit, expiresAt: new Date(e.target.value).toISOString() }) })))),
+                React.createElement(Field, { label: campaignText('تاریخ و ساعت شروع (تهران)','Start date and time (Tehran)'), hint: campaignText('خالی = شروع فوری','Blank = starts immediately') },
+                    React.createElement("input", { className: "input ltr", dir: "ltr", type: "datetime-local", value: campaignInput(couponEdit.startsAt), onChange: e => setCouponEdit({ ...couponEdit, startsAt: campaignISO(e.target.value) }) })),
+                React.createElement(Field, { label: campaignText('تاریخ و ساعت پایان (تهران)','End date and time (Tehran)'), hint: campaignText('تقویم میلادی؛ ساعت ایران','Gregorian calendar; Iran time') },
+                    React.createElement("input", { className: "input ltr", dir: "ltr", type: "datetime-local", value: campaignInput(couponEdit.expiresAt), onChange: e => setCouponEdit({ ...couponEdit, expiresAt: campaignISO(e.target.value) }) })))),
         brandEdit && React.createElement(Modal, { title: t('add_brand'), onClose: () => setBrandEdit(null), footer: React.createElement(React.Fragment, null,
                 React.createElement(Btn, { kind: "soft", sm: true, onClick: () => setBrandEdit(null) }, t('cancel')),
                 React.createElement(Btn, { kind: "p", sm: true, onClick: () => { if (!brandEdit.nameFa.trim()) {
@@ -4355,7 +4370,7 @@ function AdminPage({ params }) {
 }
 function SettingsPanel() {
     const { report, ...siteSettings } = db.settings;
-    const [f, setF] = useState({ ...siteSettings, rates: { ...siteSettings.rates } });
+    const [f, setF] = useState({ ...siteSettings, campaignCode: siteSettings.campaignCode ?? 'YALDA25', rates: { ...siteSettings.rates } });
     const set = (k, v) => setF(x => ({ ...x, [k]: v }));
     const save = () => { const patch = { ...f, usdRate: parseNum(f.rates.USD), lowStock: parseNum(f.lowStock), reserveMinutes: Math.max(1, parseNum(f.reserveMinutes)), paymentMinutes: Math.max(1, parseNum(f.paymentMinutes)), rates: Object.fromEntries(Object.entries(f.rates).map(([k, v]) => [k, parseNum(v)])) }; S.settings.save(patch); ok(t('saved')); };
     return React.createElement("div", { className: "space-y-5 max-w-3xl" },
@@ -4374,6 +4389,8 @@ function SettingsPanel() {
                 React.createElement("input", { className: "input", value: f.address, onChange: e => set('address', e.target.value) }))),
         React.createElement("div", { className: "panel p-5 space-y-3" },
             React.createElement("h3", { className: "font-extrabold" }, t('homepage_content')),
+            React.createElement(Field, { label: campaignText('کمپین نمایشی سایت','Featured website campaign'), hint: campaignText('زمان نوار و شمارش معکوس از کد تخفیف انتخابی خوانده می‌شود. زمان را در بخش کدهای تخفیف تنظیم کنید.','The banner and countdown follow this coupon schedule. Edit dates under Coupons.') },
+                React.createElement("select", { className: "input", value: f.campaignCode, onChange: e => set('campaignCode', e.target.value) }, React.createElement("option", { value: '' }, campaignText('بدون کمپین','No campaign')), db.coupons.map(cp => React.createElement("option", { key: cp.code, value: cp.code }, cp.code)))),
             React.createElement(Field, { label: t('announcement_fa') },
                 React.createElement("input", { className: "input", value: f.announceFa, onChange: e => set('announceFa', e.target.value) })),
             React.createElement(Field, { label: t('announcement_en') },
@@ -6200,6 +6217,7 @@ function App() {
         document.title = (db.meta.lang === 'fa' ? db.settings.siteNameFa + ' | فروشگاه گیفت‌کارت' : 'GiftVault | Digital Gift Card Store');
     }, [db.meta.lang, db.meta.theme, db.settings.siteNameFa]);
     useEffect(() => { S.orders.releaseExpired(); const iv = setInterval(() => S.orders.releaseExpired(), 10000); return () => clearInterval(iv); }, []);
+    useEffect(() => { const signature = () => db.coupons.map(cp => cp.code + ':' + couponOpen(cp)).join('|'); let last = signature(); const timer = setInterval(() => { const next = signature(); if (next !== last) { last = next; refreshData(); } }, 1000); return () => clearInterval(timer); }, []);
     const parts = route.path.split('/').filter(Boolean);
     const page = parts[0] || '';
     let content;
