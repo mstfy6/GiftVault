@@ -603,7 +603,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;background:var(--bg)}
 .splash-ring{width:54px;height:54px;border-radius:50%;border:4px solid var(--surface2);border-top-color:var(--vio);animation:spinslow .9s linear infinite}
 .gv-note{background:var(--surface);color:var(--muted);border-bottom:1px solid var(--line);font-size:12px;line-height:1.75;padding:6px 12px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;gap:4px 14px}
-.gv-note:has([data-save-state='saved']),.gv-note:has([data-save-state='saving']){display:none}
+.gv-note{display:none!important}
 .gv-state{border-radius:20px;display:inline-flex;align-items:center;gap:5px;font-weight:600;background:color-mix(in srgb,var(--grn) 9%,transparent);color:var(--grn);padding:2px 9px}
 .gv-state.bad{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
 @media(min-width:1024px){.btn[class~="lg:hidden"]{display:none}}
