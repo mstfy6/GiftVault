@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-vzafdupfrq6OIdMy5MfizPiBBj7OjOBOskKpS4DNAWQ=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-z/Wq5/HGK77HPsP6dptQtbRP6BDVWaGkruLn1i82gfg=' 'sha256-6HSdKAj/rc9c4kZabaWfwUwguoPM0IfpzDPAG67Jr8I='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -2425,10 +2425,11 @@ function useReveal(revision = '') {
             e.target.classList.add('in');
             obs.unobserve(e.target);
         } }), { threshold: .12 });
-        el.querySelectorAll('.rv').forEach(x => obs.observe(x));
-        if (el.classList.contains('rv'))
-            obs.observe(el);
-        return () => obs.disconnect();
+        const scan = () => { el.querySelectorAll('.rv:not(.in)').forEach(x => obs.observe(x)); if (el.classList.contains('rv') && !el.classList.contains('in')) obs.observe(el); };
+        scan();
+        const mutations = typeof MutationObserver === 'function' ? new MutationObserver(scan) : null;
+        mutations?.observe(el, {childList:true,subtree:true});
+        return () => { mutations?.disconnect(); obs.disconnect(); };
     }, [revision]);
     return ref;
 }
@@ -3165,7 +3166,7 @@ function Catalog({ params }) {
     const [page, setPage] = useState(1);
     const [mFilters, setMFilters] = useState(false);
     const size = 8;
-    useEffect(() => { setQ(params.get('q') || ''); setCat(params.get('cat') || ''); setBrand(params.get('brand') || ''); setOffer(params.get('offer') === '1'); setPage(1); }, [params.toString()]);
+    useEffect(() => { setQ(params.get('q') || ''); setCat(params.get('cat') || ''); setBrand(params.get('brand') || ''); setOffer(params.get('offer') === '1'); setSort(params.get('sort') || 'popular'); setPage(1); }, [params.toString()]);
     const list = S.catalog.search(dq, { cat, brand, region, inStock, offer, sort, min: min ? parseNum(min) : null, max: max ? parseNum(max) : null });
     const currentPage = Math.min(Math.max(1, page), Math.max(1, Math.ceil(list.length / size)));
     const shown = list.slice((currentPage - 1) * size, currentPage * size);
@@ -3173,7 +3174,7 @@ function Catalog({ params }) {
     useEffect(() => { if (page !== currentPage) setPage(currentPage); }, [page, currentPage]);
     const changePage = next => { setPage(next); window.scrollTo({ top: 0, behavior: 'instant' }); };
     useEffect(() => { setPage(1); }, [dq, cat, brand, region, inStock, offer, sort, min, max]);
-    const clear = () => { setQ(''); setCat(''); setBrand(''); setRegion(''); setInStock(false); setOffer(false); setMin(''); setMax(''); };
+    const clear = () => { setQ(''); setCat(''); setBrand(''); setRegion(''); setInStock(false); setOffer(false); setMin(''); setMax(''); setSort('popular'); setPage(1); };
     const filters = React.createElement("div", { className: "space-y-5" },
         React.createElement(Field, { label: t('category') },
             React.createElement("select", { className: "input", value: cat, onChange: e => setCat(e.target.value) },
@@ -3223,10 +3224,12 @@ function Catalog({ params }) {
 /* ─────────────────────────── PRODUCT PAGE ─────────────────────────── */
 function ProductPage({ id }) {
     const p = P(id);
+    if (!p || !p.active) return React.createElement(Empty, { icon: 'search', title: t('not_found'), action: React.createElement('a', {href:'#/catalog',className:'btn btn-p btn-sm'},t('nav_shop')) });
+    return React.createElement(ProductDetails,{key:id,p,id});
+}
+function ProductDetails({p,id}) {
     const u = session();
     const ref = useReveal();
-    if (!p)
-        return React.createElement(Empty, { icon: "search", title: t('not_found'), action: React.createElement("a", { href: "#/catalog", className: "btn btn-p btn-sm" }, t('nav_shop')) });
     const vars = S.catalog.variantsOf(p.id);
     const regions = [...new Set(vars.map(v => v.region))];
     const [region, setRegion] = useState(regions[0]);
@@ -3240,8 +3243,8 @@ function ProductPage({ id }) {
     const [rating, setRating] = useState(5);
     const [rText, setRText] = useState('');
     useEffect(() => { const nv = vars.filter(v => v.region === region); if (!nv.some(v => v.id === vid))
-        setVid(nv[0]?.id); setQty(1); }, [region, id]);
-    const v = V(vid) || rvars[0];
+        setVid(nv[0]?.id); setQty(1); }, [region, id, vars.map(x=>x.id+':'+x.region).join('|')]);
+    const v = rvars.find(x => x.id === vid) || rvars[0];
     const stock = v ? availCount(v.id) : 0;
     const b = B(p.brandId);
     const rt = ratingOf(p.id);
@@ -3541,6 +3544,7 @@ function PaymentPage({ id }) {
     if (!u || o.userId !== u.id)
         return React.createElement(AccessDenied, null);
     const pay = S.payments.of(o.id);
+    if(!pay) return React.createElement(Empty,{icon:'warn',title:t('not_found'),action:React.createElement('a',{href:'#/dashboard?tab=orders',className:'btn btn-soft'},t('orders'))});
     if (['success'].includes(pay.status) || ['delivered', 'processing', 'paid'].includes(o.status)) {
         location.hash = '#/result/' + o.id;
         return null;
@@ -3614,17 +3618,15 @@ function PaymentPage({ id }) {
 function ResultPage({ id }) {
     const o = S.orders.get(id);
     const u = session();
-    const [dup, setDup] = useState(null);
     if (!o || !u || o.userId !== u.id)
         return React.createElement(AccessDenied, null);
     const pay = S.payments.of(o.id);
-    const success = o.status === 'delivered' || o.status === 'processing';
+    if(!pay) return React.createElement(Empty,{icon:'warn',title:t('not_found'),action:React.createElement('a',{href:'#/dashboard?tab=orders',className:'btn btn-soft'},t('orders'))});
+    const success = ['delivered','processing','paid'].includes(o.status);
     const failed = o.status === 'payment_failed';
     const cancelled = o.status === 'cancelled';
     const expired = pay.status === 'expired';
-    const conf = success ? ['grn', 'checkC', t('pay_success_t'), t('pay_success_s')] : failed ? ['red', 'xC', t('pay_failed_t'), t('pay_failed_s')] : expired ? ['amb', 'clock', t('pay_expired_t'), t('pay_cancel_s')] : ['muted', 'xC', t('pay_cancel_t'), t('pay_cancel_s')];
-    const dupTest = () => { const r = S.payments.callback(o.id, { outcome: 'success', reference: pay.reference, amountRial: o.total * 10 }); setDup(r.duplicate === true); if (r.duplicate)
-        ok(t('duplicate_ok')); };
+    const conf = success ? ['grn', 'checkC', t('pay_success_t'), t('pay_success_s')] : failed ? ['red', 'xC', t('pay_failed_t'), t('pay_failed_s')] : expired ? ['amb', 'clock', t('pay_expired_t'), t('pay_cancel_s')] : cancelled ? ['muted','xC',t('pay_cancel_t'),t('pay_cancel_s')] : ['muted','clock',t('st_'+o.status),''];
     return React.createElement("div", { className: "max-w-lg mx-auto px-4 py-14 text-center" },
         React.createElement("div", { className: cx('mx-auto w-24 h-24 rounded-full flex items-center justify-center'), style: { background: `color-mix(in srgb,var(--${conf[0]}) 14%,transparent)`, border: `2px solid color-mix(in srgb,var(--${conf[0]}) 45%,transparent)`, animation: success ? 'pulsering 1.6s ease-out 2' : undefined } },
             React.createElement("svg", { width: "52", height: "52", viewBox: "0 0 24 24", fill: "none", stroke: `var(--${conf[0]})`, strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, conf[1] === 'checkC' ? React.createElement(React.Fragment, null,
@@ -3647,7 +3649,7 @@ function ResultPage({ id }) {
                 React.createElement(StatusChip, { st: o.status })),
             React.createElement("div", { className: "flex justify-between items-center" },
                 React.createElement("span", { className: "text-muted" }, t('events_n')),
-                React.createElement("span", { className: "num chip" }, fmtNum(pay.events.length)))),
+                React.createElement("span", { className: "num chip" }, fmtNum((pay.events||[]).length)))),
         React.createElement("div", { className: "flex gap-2 justify-center mt-6 flex-wrap" },
             success && React.createElement("a", { href: '#/dashboard?tab=orders&order=' + o.id, className: "btn btn-p" },
                 React.createElement(Icon, { n: "gift", s: 16 }),
@@ -3661,16 +3663,15 @@ function ResultPage({ id }) {
                     location.hash = '#/cart';
                 } } }, t('retry')),
             (cancelled || expired) && React.createElement("a", { href: "#/catalog", className: "btn btn-p" }, t('continue_shopping')),
-            React.createElement("a", { href: "#/", className: "btn btn-soft" }, t('back_home'))),
-        success && React.createElement("div", { className: "mt-5 panel2 p-4" },
-            React.createElement(Btn, { kind: "soft", sm: true, icon: "terminal", onClick: dupTest }, t('duplicate_btn')),
-            dup != null && React.createElement("p", { className: cx('text-[.72rem] mt-2', dup ? 'text-grn' : 'text-red') }, dup ? t('duplicate_ok') : '⚠ duplicate delivery!')));
+            React.createElement("a", { href: "#/", className: "btn btn-soft" }, t('back_home'))));
 }
 function AccessDenied() { return React.createElement("div", { className: "max-w-md mx-auto px-4 py-20" },
     React.createElement(Empty, { icon: "lock", title: t('access_denied'), sub: t('access_denied_sub'), action: React.createElement("a", { href: "#/auth", className: "btn btn-p btn-sm" }, t('go_login')) })); }
 /* ─────────────────────────── AUTH ─────────────────────────── */
 function AuthPage({ params }) {
-    const [mode, setMode] = useState(params.get('tab') || 'login');
+    const authMode = v => ['login','register','recover'].includes(v) ? v : 'login';
+    const [mode, setMode] = useState(authMode(params.get('tab')));
+    useEffect(()=>{setMode(authMode(params.get('tab')));setE({});setRecCode(null);setRecEmail('');},[params.toString()]);
     const next = params.get('next');
     const [f, setF] = useState({ name: '', email: '', phone: '', pw: '', pw2: '', code: '', referral:params.get('ref')||'' });
     const [e, setE] = useState({});
@@ -4014,7 +4015,7 @@ function Dashboard({ params }) {
     const u = session();
     if (!u)
         return React.createElement(AccessDenied, null);
-    const allowedTab = v => u.role === 'support' ? (['staffTickets','notif','profile','security'].includes(v) ? v : 'staffTickets') : (v || 'overview');
+    const allowedTab = v => {const base=['overview','orders','codes','wishlist','tickets','notif','profile','security'];const allowed=u.role==='support'?['staffTickets','notif','profile','security']:base.concat(u.role==='customer'?['wallet']:u.role==='developer'?['users','supportContacts']:[]);return allowed.includes(v)?v:allowed[0];};
     const [tab, setTab] = useState(allowedTab(params.get('tab')));
     const [orderId, setOrderId] = useState(params.get('order'));
     const [prof, setProf] = useState({ name: u.name, phone: u.phone });
@@ -4023,9 +4024,7 @@ function Dashboard({ params }) {
     const [tkOpen, setTkOpen] = useState(null);
     const [newTk, setNewTk] = useState(false);
     const [tkF, setTkF] = useState({ subject: '', msg: '', priority: 'low' });
-    useEffect(() => { const t = params.get('tab'); if (t || u.role === 'support')
-        setTab(allowedTab(t)); const oid = params.get('order'); if (oid)
-        setOrderId(oid); }, [params.toString()]);
+    useEffect(() => { setTab(allowedTab(params.get('tab'))); setOrderId(params.get('order')); setTkOpen(null); setNewTk(false); }, [params.toString()]);
     const orders = S.orders.byUser(u.id);
     const paid = orders.filter(o => S.reports.paidStatuses.includes(o.status));
     const spent = paid.reduce((s, o) => s + o.total, 0);
@@ -4518,7 +4517,7 @@ function CatalogConfigPanel(){const [code,setCode]=useState(''),[fa,setFa]=useSt
 }
 function ProductImportPanel(){const [raw,setRaw]=useState(''),[plan,setPlan]=useState(null),[error,setError]=useState('');const [busy,setBusy]=useState(false);
  const validate=()=>{try{setPlan(productCsvPlan(raw));setError('');}catch(e){setPlan(null);setError(String(e));}};
- return React.createElement("div",{className:"panel p-4 space-y-2"},React.createElement("b",null,t('import_products')),React.createElement("p",{className:"text-xs text-muted"},t('import_csv_hint')),React.createElement("div",{className:"flex gap-2 flex-wrap"},React.createElement(Btn,{kind:'soft',sm:true,onClick:()=>download('giftvault-product-template.csv',csv([productCsvHeader,['محصول نمونه','Sample card',db.brands[0].id,db.categories[0].id,'US',10,'USD',1000000,'']]),'text/csv;charset=utf-8')},t('import_template')),React.createElement("label",{className:"btn btn-soft btn-sm cursor-pointer"},t('brand_logo_choose'),React.createElement('input',{type:'file',accept:'.csv,text/csv',className:'hidden',disabled:busy,onChange:async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;setBusy(true);try{if(f.size>1000000)throw t('import_csv_error');setRaw(await f.text());setPlan(null);setError('');}catch(e){setError(String(e));}finally{setBusy(false);}}})),React.createElement(Btn,{kind:'soft',sm:true,disabled:busy||!raw,onClick:validate},t('import_validate')),React.createElement(Btn,{kind:'p',sm:true,disabled:!plan||busy,onClick:()=>{try{const n=S.productImport.apply(raw);ok(t('saved')+' '+n);setRaw('');setPlan(null);}catch(e){setError(String(e));}}},t('import_confirm'))),plan&&React.createElement("p",{className:"text-sm text-grn"},fmtNum(plan.length)+' · '+plan.slice(0,5).map(x=>x.p.nameFa).join('، ')),error&&React.createElement("p",{className:"text-sm text-red"},error));
+ return React.createElement("div",{className:"panel p-4 space-y-2"},React.createElement("b",null,t('import_products')),React.createElement("p",{className:"text-xs text-muted"},t('import_csv_hint')),React.createElement("div",{className:"flex gap-2 flex-wrap"},React.createElement(Btn,{kind:'soft',sm:true,onClick:()=>download('giftvault-product-template.csv',csv([productCsvHeader,['محصول نمونه','Sample card',db.brands[0]?.id||'',db.categories[0]?.id||'','US',10,'USD',1000000,'']]),'text/csv;charset=utf-8')},t('import_template')),React.createElement("label",{className:"btn btn-soft btn-sm cursor-pointer"},t('brand_logo_choose'),React.createElement('input',{type:'file',accept:'.csv,text/csv',className:'hidden',disabled:busy,onChange:async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;setBusy(true);try{if(f.size>1000000)throw t('import_csv_error');setRaw(await f.text());setPlan(null);setError('');}catch(e){setError(String(e));}finally{setBusy(false);}}})),React.createElement(Btn,{kind:'soft',sm:true,disabled:busy||!raw,onClick:validate},t('import_validate')),React.createElement(Btn,{kind:'p',sm:true,disabled:!plan||busy,onClick:()=>{try{const n=S.productImport.apply(raw);ok(t('saved')+' '+n);setRaw('');setPlan(null);}catch(e){setError(String(e));}}},t('import_confirm'))),plan&&React.createElement("p",{className:"text-sm text-grn"},fmtNum(plan.length)+' · '+plan.slice(0,5).map(x=>x.p.nameFa).join('، ')),error&&React.createElement("p",{className:"text-sm text-red"},error));
 }
 function SupplierPanel(){const [name,setName]=useState(''),[note,setNote]=useState('');return React.createElement("div",{className:"panel p-4 space-y-3"},React.createElement("h3",{className:"font-bold"},t('supplier_mgmt')),React.createElement("input",{className:"input",placeholder:t('supplier_name'),value:name,onChange:e=>setName(e.target.value)}),React.createElement("input",{className:"input",placeholder:t('supplier_note'),value:note,onChange:e=>setNote(e.target.value)}),React.createElement(Btn,{kind:'soft',onClick:()=>{try{S.suppliers.add(name,note);setName('');setNote('');ok(t('saved'));}catch(e){err(String(e));}}},t('supplier_add')),...supplierList().map(x=>React.createElement("div",{key:x.id,className:"panel2 p-2 flex items-center gap-2"},React.createElement("span",{className:"grow"},x.name,' · ',x.note),React.createElement(Btn,{kind:'ghost',icon:'trash',xs:true,onClick:()=>{if(confirm(t('delete_confirm')))S.suppliers.remove(x.id);}}))));}
 function BulkProductPanel({ids}){
@@ -4690,7 +4689,9 @@ function AdminPage({ params }) {
     const u = session();
     if (!u || u.role !== 'admin')
         return React.createElement(AccessDenied, null);
-    const [mod, setMod] = useState(params.get('mod') || 'overview');
+    const validMod = v => ['overview','products','brands','cats','orders','payments','customers','coupons','refunds','tickets','settings','audit','reports','reviews','priceHistory'].includes(v)?v:'overview';
+    const [mod, setMod] = useState(validMod(params.get('mod')));
+    useEffect(()=>{setMod(validMod(params.get('mod')));setOrderView(null);setTkView(null);},[params.toString()]);
     const [editP, setEditP] = useState(undefined);
     const [delP, setDelP] = useState(null);
     const [orderView, setOrderView] = useState(null);
@@ -5147,7 +5148,7 @@ function InventoryPage() {
                     t('role_' + u.role),
                     " \u2014 ",
                     t('masked_note'))),
-            React.createElement(Btn, { kind: "p", sm: true, icon: "upload", className: "ms-auto", onClick: () => { setImportOpen(true); setImpRes(null); setImp({ vid: db.variants[0].id, text: '', supplier: '' }); } }, t('import_codes'))),
+            React.createElement(Btn, { kind: "p", sm: true, icon: "upload", className: "ms-auto", onClick: () => { if(!db.variants.length){err(t('no_data'));return;} setImportOpen(true); setImpRes(null); setImp({ vid: db.variants[0].id, text: '', supplier: '' }); } }, t('import_codes'))),
         React.createElement("div", { className: "flex gap-1.5 mb-5 flex-wrap" }, [['stock', 'box', t('stock_table')], ['movements', 'activity', t('movements')], ['low', 'warn', t('low_stock_report') + ' (' + fmtNum(low.length) + ')']].map(([k, ic, l]) => React.createElement("button", { key: k, type: "button", className: cx('tabbtn flex items-center gap-1.5', mod === k && 'on'), onClick: () => setMod(k) },
             React.createElement(Icon, { n: ic, s: 14 }),
             l))),
@@ -5306,8 +5307,8 @@ function SupportPage() {
             React.createElement("a", { href: "#/auth?next=support", className: "btn btn-p btn-sm mt-4" }, t('login'))));
 }
 const LEGAL = {
-    about: { fa: ['گیفت والت (GiftVault) یک فروشگاه تخصصی گیفت‌کارت دیجیتال است که به‌عنوان پروژه درس مهندسی نرم‌افزار در دانشگاه آزاد اسلامی طراحی و پیاده‌سازی شده است. ساختار این پروژه از سند مرجع «فروشگاه لوازم ماشین سنگین» اقتباس شده و دامنه آن به‌طور کامل به بازار گیفت‌کارت تغییر یافته است.', 'ماموریت ما ساده‌سازی دسترسی کاربران ایرانی به سرویس‌های دیجیتال جهانی است: از گیفت‌کارت‌های بازی (استیم، پلی‌استیشن، ایکس‌باکس) تا اشتراک‌های سرگرمی (نتفلیکس، اسپاتیفای) و استورهای موبایل (اپل، گوگل‌پلی).', 'سامانه بر معماری سه‌لایه بنا شده؛ موجودی کدها با رمزنگاری نگهداری می‌شود، هر کد تنها یک‌بار فروخته می‌شود و تحویل، آنی و پس از تأیید مستقل پرداخت است. شفافیت ریجن، فاکتور رسمی و پشتیبانی فارسی، اصول کار ما هستند.'],
-        en: ['GiftVault is a specialized digital gift card store designed and implemented as a Software Engineering course project at Islamic Azad University. Its structure is adapted from the reference document (heavy-vehicle spare parts store) with the domain fully replaced by the gift card marketplace.', 'Our mission is to simplify access to global digital services: gaming cards (Steam, PlayStation, Xbox), entertainment subscriptions (Netflix, Spotify) and mobile stores (Apple, Google Play).', 'The system follows a three-tier architecture; inventory codes are stored encrypted, each code is sold exactly once, and delivery is instant after independent payment verification. Region transparency, formal invoices and Persian support are our core principles.'] },
+    about: { fa: ['گیفت والت (GiftVault) یک فروشگاه تخصصی گیفت‌کارت دیجیتال است.', 'ماموریت ما ساده‌سازی دسترسی کاربران ایرانی به سرویس‌های دیجیتال جهانی است: از گیفت‌کارت‌های بازی (استیم، پلی‌استیشن، ایکس‌باکس) تا اشتراک‌های سرگرمی (نتفلیکس، اسپاتیفای) و استورهای موبایل (اپل، گوگل‌پلی).', 'سامانه بر معماری سه‌لایه بنا شده؛ موجودی کدها با رمزنگاری نگهداری می‌شود، هر کد تنها یک‌بار فروخته می‌شود و تحویل، آنی و پس از تأیید مستقل پرداخت است. شفافیت ریجن، فاکتور رسمی و پشتیبانی فارسی، اصول کار ما هستند.'],
+        en: ['GiftVault is a specialized digital gift card store.', 'Our mission is to simplify access to global digital services: gaming cards (Steam, PlayStation, Xbox), entertainment subscriptions (Netflix, Spotify) and mobile stores (Apple, Google Play).', 'The system follows a three-tier architecture; inventory codes are stored encrypted, each code is sold exactly once, and delivery is instant after independent payment verification. Region transparency, formal invoices and Persian support are our core principles.'] },
     privacy: { fa: ['حریم خصوصی کاربران برای گیفت والت اولویت است. تنها داده‌های ضروری (نام، ایمیل، شماره تماس) ذخیره می‌شود و رمزهای عبور هرگز به‌صورت متن ساده نگهداری نمی‌شوند.', 'کدهای گیفت‌کارت به‌صورت رمزنگاری‌شده ذخیره می‌شوند و فقط برای خریدارِ سفارشِ پرداخت‌موفق قابل مشاهده‌اند؛ حتی مدیران نیز متن کامل کد فروخته‌نشده را نمی‌بینند.', 'در این نسخه نمایشی، همه داده‌ها فقط در مرورگر شما (IndexedDB) ذخیره می‌شوند و به هیچ سرور خارجی ارسال نمی‌گردند. هیچ داده واقعی مشتری یا کد واقعی گیفت‌کارت در سامانه وجود ندارد.'],
         en: ['User privacy is GiftVault’s priority. Only essential data (name, email, phone) is stored and passwords are never kept in plaintext.', 'Gift card codes are stored encrypted and are visible only to the paying owner of the order; even admins never see full unsold codes.', 'In this demo build all data lives only in your browser (IndexedDB) and is never sent to external servers. No real customer data or real gift card codes exist in the system.'] },
     terms: { fa: ['خرید هر گیفت‌کارت به منزله پذیرش محدودیت ریجن درج‌شده در صفحه محصول است. مسئولیت انتخاب ریجن صحیح با خریدار است؛ کدهای تحویل‌شده به ریجن اشتباه قابل تعویض نیستند مگر با تأیید بازپرداخت توسط مدیریت.', 'کدها کالای دیجیتال یک‌بارمصرف هستند؛ پس از نمایش کد در داشبورد، مسئولیت نگهداری آن با خریدار است. کدهای بازپرداخت‌شده باطل (Revoked) می‌شوند و هرگز مجدداً فروخته نمی‌روند.', 'این سامانه نسخه آموزشی است؛ درگاه پرداخت آن Sandbox بوده و هیچ تراکنش مالی واقعی انجام نمی‌شود. قیمت‌ها و نرخ ارز صرفاً نمایشی‌اند.'],
@@ -6592,7 +6593,9 @@ function buildZip() {
 }
 /* ─────────────────────────── DOCS PAGE ─────────────────────────── */
 function DocsPage({ params }) {
-    const [tab, setTab] = useState(params.get('tab') || 'report');
+    const validDocTab=v=>['report','uml','erd','risks','trace','sprints','tests','files','handoff'].includes(v)?v:'report';
+    const [tab, setTab] = useState(validDocTab(params.get('tab')));
+    useEffect(()=>setTab(validDocTab(params.get('tab'))),[params.toString()]);
     const [diag, setDiag] = useState('usecase');
     const [testRes, setTestRes] = useState(db.meta.tests);
     const [running, setRunning] = useState(false);
@@ -6968,7 +6971,7 @@ window.__GV_MOUNTED = true;
 <script>
 /* pristine source capture BEFORE Babel compiles (classic scripts run first) */
 window.__GV_SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-setTimeout(function(){if(!window.__GV_MOUNTED){var h=document.getElementById('splash-hint');if(h)h.textContent='لطفاً صفحه را در نسخهٔ جدید Chrome، Edge یا Firefox باز کنید.';}},9000);
+setTimeout(function(){if(!window.__GV_MOUNTED){var h=document.getElementById('splash-hint');if(h)h.textContent='راه‌اندازی برنامه ناموفق بود. صفحه را با Ctrl+F5 تازه‌سازی کنید؛ اگر مشکل ادامه دارد، خطای Console مرورگر را برای پشتیبانی ارسال کنید.';}},9000);
 </script>
 </body>
 </html>
