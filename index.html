@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-2XAgNsf2OmHkTBnTGTB7aJvaeRXlMEXeza5qE5QoSLk=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-a6uvoCX5PiT6oL7bl0IHKPFwCKpaBokwjrYTkk7nGJI=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -2413,12 +2413,13 @@ function PriceTag({ v, big }) {
             fmtNum(Math.round((1 - v.priceToman / v.oldPriceToman) * 100)),
             t('off')));
 }
-function useReveal() {
+function useReveal(revision = '') {
     const ref = useRef(null);
     useEffect(() => {
         const el = ref.current;
         if (!el)
             return;
+        if (typeof IntersectionObserver !== 'function') { el.querySelectorAll('.rv').forEach(x => x.classList.add('in')); if (el.classList.contains('rv')) el.classList.add('in'); return; }
         const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
             e.target.classList.add('in');
             obs.unobserve(e.target);
@@ -2427,7 +2428,7 @@ function useReveal() {
         if (el.classList.contains('rv'))
             obs.observe(el);
         return () => obs.disconnect();
-    }, []);
+    }, [revision]);
     return ref;
 }
 function useCountUp(target, run) { const [v, setV] = useState(0); useEffect(() => { if (!run)
@@ -3150,7 +3151,6 @@ function Home() {
 }
 /* ─────────────────────────── CATALOG ─────────────────────────── */
 function Catalog({ params }) {
-    const ref = useReveal();
     const [q, setQ] = useState(params.get('q') || '');
     const dq = useDebounced(q, 220);
     const [cat, setCat] = useState(params.get('cat') || '');
@@ -3166,7 +3166,11 @@ function Catalog({ params }) {
     const size = 8;
     useEffect(() => { setQ(params.get('q') || ''); setCat(params.get('cat') || ''); setBrand(params.get('brand') || ''); setOffer(params.get('offer') === '1'); setPage(1); }, [params.toString()]);
     const list = S.catalog.search(dq, { cat, brand, region, inStock, offer, sort, min: min ? parseNum(min) : null, max: max ? parseNum(max) : null });
-    const shown = list.slice((page - 1) * size, page * size);
+    const currentPage = Math.min(Math.max(1, page), Math.max(1, Math.ceil(list.length / size)));
+    const shown = list.slice((currentPage - 1) * size, currentPage * size);
+    const ref = useReveal(shown.map(p => p.id).join('|'));
+    useEffect(() => { if (page !== currentPage) setPage(currentPage); }, [page, currentPage]);
+    const changePage = next => { setPage(next); window.scrollTo({ top: 0, behavior: 'instant' }); };
     useEffect(() => { setPage(1); }, [dq, cat, brand, region, inStock, offer, sort, min, max]);
     const clear = () => { setQ(''); setCat(''); setBrand(''); setRegion(''); setInStock(false); setOffer(false); setMin(''); setMax(''); };
     const filters = React.createElement("div", { className: "space-y-5" },
@@ -3208,7 +3212,7 @@ function Catalog({ params }) {
             React.createElement("div", null,
                 shown.length ? React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4" }, shown.map((p, i) => React.createElement(ProductCard, { key: p.id, p: p, delay: i * 50 })))
                     : React.createElement(Empty, { icon: "search", title: t('no_results'), action: React.createElement(Btn, { kind: "soft", sm: true, onClick: clear }, t('clear_filters')) }),
-                React.createElement(Pagination, { page: page, total: list.length, size: size, set: setPage }))),
+                React.createElement(Pagination, { page: currentPage, total: list.length, size: size, set: changePage }))),
         mFilters && React.createElement(Drawer, { title: t('filters'), onClose: () => setMFilters(false), footer: React.createElement(Btn, { kind: "p", onClick: () => setMFilters(false), className: "w-full" },
                 t('view'),
                 " (",
