@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-dQBOPesxNyFbTig1J7perJU8uGb7PmSxW27tnDtg1W4=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-JnCm6VI/fZt5RrbATjj6Ekq/cY5hJv5z10VM9BiCwCE=' 'sha256-PIUHmSy54Nw2RORjodHSD7h94dBQs9WU57ylNOtXLjg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -808,7 +808,7 @@ function printHTML(html) {
 /* ─────────────────────────── I18N ─────────────────────────── */
 const I18N = { fa: {
         app_name: 'گیفت والت', app_en: 'GiftVault', tagline: 'فروشگاه تخصصی گیفت‌کارت دیجیتال',
-        role_developer: 'توسعه‌دهنده', users_management: "مدیریت کاربران", managed_search: "جست‌وجوی کاربران", managed_new: "کاربر جدید", managed_submit: "ساخت کاربر", managed_created: "حساب کاربر ساخته شد", managed_name_optional: "نام نمایشی (اختیاری)", managed_email_optional: "ایمیل (اختیاری)", demo_recovery_help: "در نسخهٔ آزمایشی، کد بازیابی حساب مشتری در همین صفحه نمایش داده می‌شود. ارسال ایمیل در نسخهٔ سروری با SMTP انجام می‌شود.", demo_recovery_unavailable: "بازیابی آزمایشی برای این ایمیل در دسترس نیست. از ایمیل ثبت‌شدهٔ حساب مشتری در همین مرورگر استفاده کنید.", demo_recovery_show: "نمایش کد آزمایشی", demo_recovery_ready: "کد آزمایشی در صفحه نمایش داده شد.", managed_inactive: "غیرفعال", username: "نام کاربری", username_or_email: "نام کاربری یا ایمیل", username_invalid: "نام کاربری باید ۳ تا ۳۲ نویسهٔ لاتین داشته باشد و با حرف یا عدد شروع شود.", username_used: "این نام کاربری قبلاً ثبت شده است.", managed_password_invalid: "رمز باید ۸ تا ۱۲۸ نویسه داشته باشد.", managed_name_invalid: "نام نمایشی حداکثر ۸۰ نویسه است.", nav_home: 'خانه', nav_shop: 'فروشگاه', nav_cats: 'دسته‌بندی‌ها', nav_brands: 'برندها', nav_guide: 'راهنمای خرید', nav_support: 'پشتیبانی', nav_docs: 'مستندات مهندسی',
+        role_support: 'پشتیبانی', support_staff_panel: 'پنل پشتیبانی', support_ticket_search: 'جست‌وجوی عنوان تیکت یا نام کاربر', support_contacts: 'راه‌های ارتباطی پشتیبانی', support_telegram: 'آیدی تلگرام', support_whatsapp: 'شماره واتساپ', support_telegram_hint: 'آیدی با یا بدون @', support_whatsapp_hint: 'شماره بین‌المللی با + یا موبایل ایران', support_contacts_hint: 'برای حذف لینک، فیلد را خالی بگذارید و ذخیره کنید.', support_contact_invalid: 'آیدی تلگرام یا شماره واتساپ معتبر نیست.', support_ticket_closed: 'این تیکت بسته شده است.', role_developer: 'توسعه‌دهنده', users_management: "مدیریت کاربران", managed_search: "جست‌وجوی کاربران", managed_new: "کاربر جدید", managed_submit: "ساخت کاربر", managed_created: "حساب کاربر ساخته شد", managed_name_optional: "نام نمایشی (اختیاری)", managed_email_optional: "ایمیل (اختیاری)", demo_recovery_help: "در نسخهٔ آزمایشی، کد بازیابی حساب مشتری در همین صفحه نمایش داده می‌شود. ارسال ایمیل در نسخهٔ سروری با SMTP انجام می‌شود.", demo_recovery_unavailable: "بازیابی آزمایشی برای این ایمیل در دسترس نیست. از ایمیل ثبت‌شدهٔ حساب مشتری در همین مرورگر استفاده کنید.", demo_recovery_show: "نمایش کد آزمایشی", demo_recovery_ready: "کد آزمایشی در صفحه نمایش داده شد.", managed_inactive: "غیرفعال", username: "نام کاربری", username_or_email: "نام کاربری یا ایمیل", username_invalid: "نام کاربری باید ۳ تا ۳۲ نویسهٔ لاتین داشته باشد و با حرف یا عدد شروع شود.", username_used: "این نام کاربری قبلاً ثبت شده است.", managed_password_invalid: "رمز باید ۸ تا ۱۲۸ نویسه داشته باشد.", managed_name_invalid: "نام نمایشی حداکثر ۸۰ نویسه است.", nav_home: 'خانه', nav_shop: 'فروشگاه', nav_cats: 'دسته‌بندی‌ها', nav_brands: 'برندها', nav_guide: 'راهنمای خرید', nav_support: 'پشتیبانی', nav_docs: 'مستندات مهندسی',
         search_ph: 'جست‌وجوی گیفت‌کارت… (مثلاً استیم، نتفلیکس)', search_all: 'مشاهده همه نتایج', account: 'حساب کاربری', login: 'ورود', logout: 'خروج', register: 'ثبت‌نام', dashboard: 'داشبورد من', admin_panel: 'پنل مدیریت', inventory_panel: 'پنل موجودی', cart: 'سبد خرید', wishlist: 'علاقه‌مندی‌ها', notifications: 'اعلان‌ها', mark_read: 'خواندن همه', no_notifs: 'اعلان جدیدی ندارید', theme: 'پوسته', language: 'زبان',
         hero_kicker: 'خرید آزمایشی · کد ساختگی · ذخیره در مرورگر', hero_t1: 'گیفت‌کارتِ', hero_t2: 'جهانِ دیجیتال', hero_t3: 'در چند ثانیه', hero_sub: 'از استیم و پلی‌استیشن تا نتفلیکس و اپل؛ یک کارت انتخاب کنید و بعد از پرداخت آزمایشی، کد نمونه را در داشبوردتان ببینید.', hero_search: 'دنبال چه گیفت‌کارتی می‌گردید؟',
         build_title: 'کارت هدیه‌ات را بساز', build_brand: 'برند', build_region: 'ریجن (منطقه فعال‌سازی)', build_amount: 'مبلغ کارت', build_qty: 'تعداد', build_gift: 'هدیه به دوست', gift_to: 'نام گیرنده', gift_msg: 'پیام هدیه (اختیاری)', gift_note: 'یادداشت هدیه', add_cart: 'افزودن به سبد', buy_now: 'خرید فوری', price: 'قیمت', face_value: 'ارزش کارت', region: 'ریجن', stock_available: 'موجود', stock_low: 'موجودی محدود', stock_out: 'ناموجود', only_x: 'فقط {n} عدد مانده', view_all: 'مشاهده همه', popular: 'محبوب‌ترین‌ها', featured: 'پیشنهاد ویژه گیفت والت', best_sellers: 'پرفروش‌ترین‌ها', offers: 'تخفیف‌های شب یلدا', yalda: 'کمپین یلدا ۱۴۰۵', ends_in: 'پایان تخفیف تا', d: 'روز', h: 'ساعت', m: 'دقیقه', s: 'ثانیه', brands_title: 'برندهای معتبر', cats_title: 'دسته‌بندی محصولات', how_title: 'خرید در ۴ گام ساده', faq_title: 'سؤالات متداول', support_title: 'همراه شما هستیم', support_sub: 'تیم پشتیبانی گیفت والت، هر روز هفته پاسخ‌گوی شماست.', contact_us: 'تماس با ما', about: 'درباره ما', privacy: 'حریم خصوصی', terms: 'قوانین و مقررات', footer_txt: 'گیفت والت؛ فروشگاه تخصصی گیفت‌کارت‌های دیجیتال با تحویل آنی، ضمانت اصالت کد و پشتیبانی فارسی. پروژه درس مهندسی نرم‌افزار — دانشگاه آزاد اسلامی.', quick_links: 'دسترسی سریع', customer_service: 'خدمات مشتریان', trust1: 'ضمانت اصالت کد', trust2: 'تحویل آنی پس از پرداخت', trust3: 'پرداخت امن', rights: '© ۱۴۰۵ گیفت والت — کلیه حقوق محفوظ است. (نسخه نمایشی آموزشی)',
@@ -823,7 +823,7 @@ const I18N = { fa: {
         reg_US: 'آمریکا', reg_GB: 'انگلستان', reg_EU: 'اروپا', reg_TR: 'ترکیه', reg_AE: 'امارات', reg_GLOBAL: 'گلوبال',
     }, en: {
         app_name: 'GiftVault', app_en: 'GiftVault', tagline: 'Digital gift card marketplace',
-        role_developer: 'Developer', users_management: "User management", managed_search: "Search users", managed_new: "New user", managed_submit: "Create user", managed_created: "User account created", managed_name_optional: "Display name (optional)", managed_email_optional: "Email (optional)", demo_recovery_help: "In the demo, the recovery code for a customer account appears on this page. The server version sends email using SMTP.", demo_recovery_unavailable: "Demo recovery is unavailable for this address. Use the email of a customer account registered in this browser.", demo_recovery_show: "Show demo code", demo_recovery_ready: "The demo code is shown on the page.", managed_inactive: "Inactive", username: "Username", username_or_email: "Username or email", username_invalid: "Use 3 to 32 Latin characters and start with a letter or digit. Only letters, digits, dot, dash, and underscore are allowed.", username_used: "This username is already in use.", managed_password_invalid: "Use a password of 8 to 128 characters.", managed_name_invalid: "Display names can have up to 80 characters.", nav_home: 'Home', nav_shop: 'Shop', nav_cats: 'Categories', nav_brands: 'Brands', nav_guide: 'How to buy', nav_support: 'Support', nav_docs: 'Engineering Docs',
+        role_support: 'Support', support_staff_panel: 'Support panel', support_ticket_search: 'Search ticket subject or customer', support_contacts: 'Support contact channels', support_telegram: 'Telegram username', support_whatsapp: 'WhatsApp number', support_telegram_hint: 'Username with or without @', support_whatsapp_hint: 'International number with + or Iranian mobile', support_contacts_hint: 'Leave a field empty and save to remove the link.', support_contact_invalid: 'Invalid Telegram username or WhatsApp number.', support_ticket_closed: 'This ticket is closed.', role_developer: 'Developer', users_management: "User management", managed_search: "Search users", managed_new: "New user", managed_submit: "Create user", managed_created: "User account created", managed_name_optional: "Display name (optional)", managed_email_optional: "Email (optional)", demo_recovery_help: "In the demo, the recovery code for a customer account appears on this page. The server version sends email using SMTP.", demo_recovery_unavailable: "Demo recovery is unavailable for this address. Use the email of a customer account registered in this browser.", demo_recovery_show: "Show demo code", demo_recovery_ready: "The demo code is shown on the page.", managed_inactive: "Inactive", username: "Username", username_or_email: "Username or email", username_invalid: "Use 3 to 32 Latin characters and start with a letter or digit. Only letters, digits, dot, dash, and underscore are allowed.", username_used: "This username is already in use.", managed_password_invalid: "Use a password of 8 to 128 characters.", managed_name_invalid: "Display names can have up to 80 characters.", nav_home: 'Home', nav_shop: 'Shop', nav_cats: 'Categories', nav_brands: 'Brands', nav_guide: 'How to buy', nav_support: 'Support', nav_docs: 'Engineering Docs',
         search_ph: 'Search gift cards… (Steam, Netflix)', search_all: 'See all results', account: 'Account', login: 'Sign in', logout: 'Sign out', register: 'Sign up', dashboard: 'My dashboard', admin_panel: 'Admin panel', inventory_panel: 'Inventory panel', cart: 'Cart', wishlist: 'Wishlist', notifications: 'Notifications', mark_read: 'Mark all read', no_notifs: 'No new notifications', theme: 'Theme', language: 'Language',
         hero_kicker: 'Sandbox checkout · Synthetic codes · Browser storage', hero_t1: 'Gift cards for', hero_t2: 'your digital', hero_t3: 'world — in seconds', hero_sub: 'From Steam and PlayStation to Netflix and Apple. Choose a gift card and view a sample code in your dashboard after a simulated payment.', hero_search: 'Which gift card are you looking for?',
         build_title: 'Build your gift card', build_brand: 'Brand', build_region: 'Region (activation)', build_amount: 'Face value', build_qty: 'Quantity', build_gift: 'Send as a gift', gift_to: 'Recipient name', gift_msg: 'Gift message (optional)', gift_note: 'Gift note', add_cart: 'Add to cart', buy_now: 'Buy now', price: 'Price', face_value: 'Face value', region: 'Region', stock_available: 'In stock', stock_low: 'Low stock', stock_out: 'Out of stock', only_x: 'Only {n} left', view_all: 'View all', popular: 'Most popular', featured: 'GiftVault featured', best_sellers: 'Best sellers', offers: 'Yalda night deals', yalda: 'Yalda 1405 campaign', ends_in: 'Offers end in', d: 'days', h: 'hrs', m: 'min', s: 'sec', brands_title: 'Trusted brands', cats_title: 'Product categories', how_title: 'Buy in 4 simple steps', faq_title: 'FAQ', support_title: 'We are here for you', support_sub: 'The GiftVault support team answers you every day of the week.', contact_us: 'Contact us', about: 'About us', privacy: 'Privacy policy', terms: 'Terms & conditions', footer_txt: 'GiftVault — a specialized digital gift card store with instant delivery, genuine-code guarantee and Persian support. Software Engineering course project — Islamic Azad University.', quick_links: 'Quick links', customer_service: 'Customer service', trust1: 'Genuine code guarantee', trust2: 'Instant delivery after payment', trust3: 'Secure payment', rights: '© 2026 GiftVault — All rights reserved. (Educational demo)',
@@ -944,6 +944,11 @@ function ensureDeveloper(data) {
     if (!data.users.some(u => u.id === developerId || String(u.email).trim().toLowerCase() === developerEmail)) {
         data.users.push({ id: developerId, name: 'توسعه‌دهنده', email: developerEmail, phone: '', pw: "e2c6f891-fd3595e9", role: 'developer', createdAt: iso(), active: true });
     }
+    if (!data.users.some(u => u.id === 'u_demo_support' || String(u.email).trim().toLowerCase() === 'support@giftvault.test' || String(u.username || '').trim().toLowerCase() === 'support')) {
+        data.users.push({ id: 'u_demo_support', name: 'کارشناس پشتیبانی', username: 'support', email: 'support@giftvault.test', phone: '', pw: hashPw('Support@1234'), role: 'support', createdAt: iso(), active: true });
+    }
+    data.settings.supportTelegram ??= '';
+    data.settings.supportWhatsApp ??= '';
     return data;
 }
 function seed() {
@@ -1266,7 +1271,27 @@ const useToasts = () => useSyncExternalStore(f => { toastListeners.add(f); retur
 /* ─────────────────────────── BUSINESS LAYER (services) ─────────────────────────── */
 const S = {};
 let testAttempts = {};
-const customerRoles = ['customer', 'operator', 'admin'];
+const customerRoles = ['customer', 'operator', 'support', 'admin'];
+const canAnswerTickets = actor => !!actor && ['admin','support'].includes(actor.role);
+const canManageContacts = actor => !!actor && ['admin','developer'].includes(actor.role);
+const normalizeTelegram = value => String(value ?? '').trim().replace(/^@/,'');
+const normalizeWhatsApp = value => {
+    let v = enDigits(String(value ?? '')).trim().replace(/[\s()-]/g,'');
+    if (/^09\d{9}$/.test(v)) v = '+98' + v.slice(1);
+    else if (v.startsWith('00')) v = '+' + v.slice(2);
+    else if (/^98\d{10}$/.test(v)) v = '+' + v;
+    return v;
+};
+const validTelegram = v => !v || /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v);
+const validWhatsApp = v => !v || /^\+[1-9]\d{6,14}$/.test(v);
+function contactLinks(settings) {
+    const tg = normalizeTelegram(settings.supportTelegram), wa = normalizeWhatsApp(settings.supportWhatsApp);
+    return [
+        ...(tg && validTelegram(tg) ? [{ label: 'Telegram', value: '@' + tg, href: 'https://t.me/' + tg }] : []),
+        ...(wa && validWhatsApp(wa) ? [{ label: 'WhatsApp', value: wa, href: 'https://wa.me/' + wa.slice(1) }] : [])
+    ];
+}
+
 const managedRoles = actor => actor?.role === 'developer' ? [...customerRoles, 'developer'] : actor?.role === 'admin' ? customerRoles : [];
 const canManageUser = (actor, target) => Boolean(actor && target && actor.id !== target.id && target.id !== developerId && managedRoles(actor).includes(target.role));
 const normalizeUsername = value => enDigits(String(value ?? '')).trim().toLowerCase();
@@ -1911,7 +1936,7 @@ S.tickets = {
             throw t('login_required');
         const tk = { id: 't_' + uid(), userId: u.id, subject, status: 'open', priority, createdAt: iso(), messages: [{ id: uid(), from: 'user', text: msg, at: iso() }] };
         db.tickets.unshift(tk);
-        db.users.filter(x => x.role === 'admin').forEach(a => notify(a.id, 'تیکت جدید: ' + subject, 'New ticket: ' + subject, 'ticket'));
+        db.users.filter(x => x.active && canAnswerTickets(x)).forEach(a => notify(a.id, 'تیکت جدید: ' + subject, 'New ticket: ' + subject, 'ticket'));
         audit('ticket_create', subject);
         commit();
         return tk;
@@ -1923,21 +1948,25 @@ S.tickets = {
             throw t('no_data');
         if (!me || !['staff', 'user'].includes(from))
             throw t('access_denied');
-        if (from === 'staff' && me.role !== 'admin')
+        if (from === 'staff' && !canAnswerTickets(me))
             throw t('access_denied');
         if (from === 'user' && tk.userId !== me.id)
             throw t('access_denied');
-        tk.messages.push({ id: uid(), from, text, at: iso() });
+        if (tk.status === 'closed') throw t('support_ticket_closed');
+        if (typeof text !== 'string' || !text.trim()) throw t('name_req');
+        tk.messages.push({ id: uid(), from, text: text.trim(), at: iso(), actorId: me.id });
+        audit('ticket_reply', tid);
         if (from === 'staff') {
             tk.status = 'answered';
             notify(tk.userId, 'پاسخ تیکت «' + tk.subject + '» ارسال شد.', 'Reply to "' + tk.subject + '" was sent.', 'ticket');
         }
-        else
+        else {
             tk.status = 'open';
+            db.users.filter(x => x.active && canAnswerTickets(x)).forEach(a => notify(a.id, 'پاسخ جدید تیکت: ' + tk.subject, 'New ticket reply: ' + tk.subject, 'ticket'));
+        }
         commit();
     },
-    setStatus(tid, status) { const me = session(); if (!me || me.role !== 'admin')
-        throw t('access_denied'); db.tickets.find(x => x.id === tid).status = status; commit(); }
+    setStatus(tid, status) { if (!canAnswerTickets(session())) throw t('access_denied'); const tk = db.tickets.find(x => x.id === tid); if (!tk || !['open','answered','closed'].includes(status)) throw t('no_data'); tk.status = status; audit('ticket_status', tid + ' · ' + status); commit(); }
 };
 S.wishlist = {
     list() { return db.wishlists[db.session.userId] || []; },
@@ -1947,7 +1976,7 @@ S.wishlist = {
     else
         w.push(pid); commit(); return i < 0; }
 };
-S.settings = { save(patch) { const me = session(); if (!me || me.role !== 'admin')
+S.settings = { saveContacts(telegram,whatsapp) { if (!canManageContacts(session())) throw t('access_denied'); const tg = normalizeTelegram(telegram), wa = normalizeWhatsApp(whatsapp); if (!validTelegram(tg) || !validWhatsApp(wa)) throw t('support_contact_invalid'); db.settings.supportTelegram = tg; db.settings.supportWhatsApp = wa; audit('support_contacts_update', 'telegram, whatsapp'); commit(); }, save(patch) { const me = session(); if (!me || me.role !== 'admin')
         throw t('access_denied'); if (patch.campaignCode !== undefined && (patch.campaignCode !== (db.settings.campaignCode ?? 'YALDA25') || patch.announceFa !== db.settings.announceFa || patch.announceEn !== db.settings.announceEn)) db.meta.announceHide = false; Object.assign(db.settings, patch); audit('settings_update', Object.keys(patch).join(', ')); commit(); } };
 /* ─────────────────────────── ICONS ─────────────────────────── */
 const IC = {
@@ -2504,6 +2533,8 @@ function Navbar({ route }) {
                             u.role === 'developer' && React.createElement("a", { href: "#/dashboard?tab=users", className: "dd-item rounded-lg" },
                                 React.createElement(Icon, { n: "users", s: 15 }),
                                 t('users_management')),
+                            u.role === 'support' && React.createElement("a", { href: "#/dashboard?tab=staffTickets", className: "dd-item rounded-lg" }, React.createElement(Icon, { n: "ticket", s: 15 }), t('support_staff_panel')),
+                            u.role === 'developer' && React.createElement("a", { href: "#/dashboard?tab=supportContacts", className: "dd-item rounded-lg" }, React.createElement(Icon, { n: "phone", s: 15 }), t('support_contacts')),
                             u.role === 'admin' && React.createElement("a", { href: "#/admin", className: "dd-item rounded-lg" },
                                 React.createElement(Icon, { n: "settings", s: 15 }),
                                 t('admin_panel')),
@@ -2580,6 +2611,7 @@ function Footer() {
                     React.createElement("div", { className: "flex gap-2 items-center" },
                         React.createElement(Icon, { n: "mail", s: 14, c: "text-vio2" }),
                         React.createElement("span", { className: "ltr" }, s.supportEmail)),
+                    ...contactLinks(s).map(c => React.createElement("a", { key: c.label, href: c.href, target: "_blank", rel: "noopener noreferrer", className: "flex gap-2 items-center hover:text-vio2" }, React.createElement(Icon, { n: "phone", s: 14, c: "text-vio2" }), c.label, React.createElement("span", { className: "ltr", dir: "ltr" }, c.value))),
                     React.createElement("div", { className: "flex gap-2 items-center" },
                         React.createElement(Icon, { n: "clock", s: 14, c: "text-vio2" }),
                         db.meta.lang === 'fa' ? 'پاسخ‌گویی: هر روز ۹ تا ۲۱ (تهران)' : 'Support: daily 9–21 (Tehran)')))),
@@ -3395,7 +3427,7 @@ function AuthPage({ params }) {
     const [recCode, setRecCode] = useState(null);
     const [recEmail, setRecEmail] = useState('');
     const set = (k, v) => setF(x => ({ ...x, [k]: v }));
-    const go = u => { ok(t('login_ok')); location.hash = next ? ('#/' + (next === 'cart' ? 'cart' : next)) : u.role === 'admin' ? '#/admin' : u.role === 'operator' ? '#/inventory' : '#/dashboard'; };
+    const go = u => { ok(t('login_ok')); location.hash = next ? ('#/' + (next === 'cart' ? 'cart' : next)) : u.role === 'admin' ? '#/admin' : u.role === 'operator' ? '#/inventory' : u.role === 'support' ? '#/dashboard?tab=staffTickets' : '#/dashboard'; };
     const submit = () => {
         setE({});
         try {
@@ -3646,12 +3678,13 @@ function OrderDetail({ o, onClose, admin }) {
 function TicketThread({ tk, onClose, staff }) {
     const [text, setText] = useState('');
     const me = session();
+    if (!tk || !me || (staff ? !canAnswerTickets(me) : tk.userId !== me.id)) return React.createElement(AccessDenied, null);
+    const send = () => { try { S.tickets.reply(tk.id, text.trim(), staff ? 'staff' : 'user'); setText(''); } catch(e) { err(String(e)); } };
     return React.createElement(Drawer, { title: tk.subject, onClose: onClose, footer: tk.status !== 'closed' ? React.createElement("div", { className: "flex gap-2 w-full" },
             React.createElement("input", { className: "input grow", placeholder: t('reply_ph'), value: text, onChange: e => setText(e.target.value), onKeyDown: e => { if (e.key === 'Enter' && text.trim()) {
-                    S.tickets.reply(tk.id, text.trim(), staff ? 'staff' : 'user');
-                    setText('');
+                    send();
                 } } }),
-            React.createElement(Btn, { kind: "p", sm: true, icon: "send", disabled: !text.trim(), onClick: () => { S.tickets.reply(tk.id, text.trim(), staff ? 'staff' : 'user'); setText(''); } }, t('send_reply')),
+            React.createElement(Btn, { kind: "p", sm: true, icon: "send", disabled: !text.trim(), onClick: send }, t('send_reply')),
             staff && React.createElement(Btn, { kind: "soft", sm: true, onClick: () => S.tickets.setStatus(tk.id, 'closed') }, t('closed'))) : null },
         React.createElement("div", { className: "space-y-3" },
             React.createElement("div", { className: "flex gap-2 items-center" },
@@ -3665,11 +3698,53 @@ function TicketThread({ tk, onClose, staff }) {
                     React.createElement("span", { className: "ms-auto" }, fmtDateTime(m.at))),
                 React.createElement("p", { className: "text-[.8rem] leading-6" }, m.text)))));
 }
+function SupportStaffPanel() {
+    const [filter, setFilter] = useState('all');
+    const [query, setQuery] = useState('');
+    const [selected, setSelected] = useState(null);
+    if (!canAnswerTickets(session())) return React.createElement(AccessDenied, null);
+    const rows = db.tickets.filter(tk => (filter === 'all' || tk.status === filter) &&
+        (tk.subject + ' ' + (U(tk.userId)?.name || '')).toLowerCase().includes(query.trim().toLowerCase()));
+    const current = db.tickets.find(tk => tk.id === selected);
+    return React.createElement("div", { className: "space-y-4" },
+        React.createElement("h2", { className: "h-sec" }, t('support_staff_panel')),
+        React.createElement("div", { className: "grid grid-cols-3 gap-3" }, ['open','answered','closed'].map(st =>
+            React.createElement("button", { key: st, type: "button", className: cx('panel p-4 text-start',filter === st && '!border-vio'), onClick: () => setFilter(st) },
+                React.createElement("div", { className: "text-muted text-sm" }, t(st)),
+                React.createElement("div", { className: "font-black text-xl num" }, fmtNum(db.tickets.filter(tk => tk.status === st).length))))),
+        React.createElement("div", { className: "flex flex-wrap gap-2" },
+            React.createElement("input", { className: "input !w-auto grow", value: query, placeholder: t('support_ticket_search'), onChange: e => setQuery(e.target.value) }),
+            React.createElement("select", { className: "input !w-auto", value: filter, onChange: e => setFilter(e.target.value) }, ['all','open','answered','closed'].map(st => React.createElement("option", { key: st, value: st }, t(st))))),
+        rows.length ? rows.map(tk => React.createElement("button", { key: tk.id, type: "button", className: "panel p-4 w-full text-start hover:border-vio/50 flex items-center gap-3 flex-wrap", onClick: () => setSelected(tk.id) },
+            React.createElement(Icon, { n: "ticket", s: 17, c: "text-vio2" }),
+            React.createElement("div", { className: "grow" },
+                React.createElement("b", { className: "text-[.85rem]" }, tk.subject),
+                React.createElement("div", { className: "text-[.68rem] text-muted" }, U(tk.userId)?.name || '—', " · ", fmtDateTime(tk.createdAt))),
+            React.createElement("span", { className: "chip" }, t('pr_' + tk.priority)),
+            React.createElement("span", { className: "chip" }, t(tk.status)))) : React.createElement(Empty, { icon: "ticket", title: t('no_data') }),
+        current && React.createElement(TicketThread, { key: current.id, tk: current, staff: true, onClose: () => setSelected(null) }));
+}
+function SupportContactsPanel() {
+    const [telegram,setTelegram] = useState(db.settings.supportTelegram || '');
+    const [whatsapp,setWhatsApp] = useState(db.settings.supportWhatsApp || '');
+    if (!canManageContacts(session())) return React.createElement(AccessDenied, null);
+    const save = () => { try { S.settings.saveContacts(telegram,whatsapp); setTelegram(db.settings.supportTelegram); setWhatsApp(db.settings.supportWhatsApp); ok(t('saved')); } catch(e) { err(String(e)); } };
+    return React.createElement("div", { className: "panel p-5 space-y-3 max-w-3xl" },
+        React.createElement("h3", { className: "font-extrabold" }, t('support_contacts')),
+        React.createElement("div", { className: "grid sm:grid-cols-2 gap-3" },
+            React.createElement(Field, { label: t('support_telegram'), hint: t('support_telegram_hint') },
+                React.createElement("input", { className: "input ltr", dir: "ltr", value: telegram, placeholder: "@GiftVaultSupport", onChange: e => setTelegram(e.target.value) })),
+            React.createElement(Field, { label: t('support_whatsapp'), hint: t('support_whatsapp_hint') },
+                React.createElement("input", { className: "input ltr", dir: "ltr", type: "tel", value: whatsapp, placeholder: "+989123456789", onChange: e => setWhatsApp(e.target.value) }))),
+        React.createElement("p", { className: "text-xs text-muted" }, t('support_contacts_hint')),
+        React.createElement(Btn, { kind: "p", icon: "check", onClick: save }, t('save_changes')));
+}
 function Dashboard({ params }) {
     const u = session();
     if (!u)
         return React.createElement(AccessDenied, null);
-    const [tab, setTab] = useState(params.get('tab') || 'overview');
+    const allowedTab = v => u.role === 'support' ? (['staffTickets','notif','profile','security'].includes(v) ? v : 'staffTickets') : (v || 'overview');
+    const [tab, setTab] = useState(allowedTab(params.get('tab')));
     const [orderId, setOrderId] = useState(params.get('order'));
     const [prof, setProf] = useState({ name: u.name, phone: u.phone });
     const [pwf, setPwf] = useState({ cur: '', next: '' });
@@ -3677,8 +3752,8 @@ function Dashboard({ params }) {
     const [tkOpen, setTkOpen] = useState(null);
     const [newTk, setNewTk] = useState(false);
     const [tkF, setTkF] = useState({ subject: '', msg: '', priority: 'low' });
-    useEffect(() => { const t = params.get('tab'); if (t)
-        setTab(t); const oid = params.get('order'); if (oid)
+    useEffect(() => { const t = params.get('tab'); if (t || u.role === 'support')
+        setTab(allowedTab(t)); const oid = params.get('order'); if (oid)
         setOrderId(oid); }, [params.toString()]);
     const orders = S.orders.byUser(u.id);
     const paid = orders.filter(o => S.reports.paidStatuses.includes(o.status));
@@ -3689,8 +3764,9 @@ function Dashboard({ params }) {
     const notifs = db.notifications[u.id] || [];
     const tabs = [['overview', 'home'], ['orders', 'package'], ['codes', 'gift'], ['wishlist', 'heart'], ['tickets', 'ticket'], ['notif', 'bell'], ['profile', 'user'], ['security', 'lock']];
     if (u.role === 'developer')
-        tabs.push(['users', 'users']);
-    const tabLabel = { users: t('users_management'), overview: t('overview'), orders: t('orders'), codes: t('my_codes'), wishlist: t('wishlist'), tickets: t('tickets'), notif: t('notifications'), profile: t('profile'), security: t('security') };
+        tabs.push(['users', 'users'], ['supportContacts', 'phone']);
+    if (u.role === 'support') tabs.splice(0,tabs.length,['staffTickets','ticket'],['notif','bell'],['profile','user'],['security','lock']);
+    const tabLabel = { staffTickets: t('support_staff_panel'), supportContacts: t('support_contacts'), users: t('users_management'), overview: t('overview'), orders: t('orders'), codes: t('my_codes'), wishlist: t('wishlist'), tickets: t('tickets'), notif: t('notifications'), profile: t('profile'), security: t('security') };
     const order = oId => orders.find(o => o.id === oId);
     return React.createElement("div", { className: "max-w-7xl mx-auto px-4 py-8" },
         React.createElement("div", { className: "flex items-center gap-4 flex-wrap mb-6" },
@@ -3842,6 +3918,8 @@ function Dashboard({ params }) {
                     setPe(e);
                 } } }, t('save'))),
         tab === 'users' && u.role === 'developer' && React.createElement(UserManagementPanel, null),
+        tab === 'staffTickets' && u.role === 'support' && React.createElement(SupportStaffPanel, null),
+        tab === 'supportContacts' && u.role === 'developer' && React.createElement(SupportContactsPanel, null),
         tab === 'security' && React.createElement("div", { className: "max-w-lg space-y-4" },
             React.createElement("div", { className: "panel p-6 space-y-4" },
                 React.createElement("h3", { className: "font-extrabold flex items-center gap-2" },
@@ -4369,7 +4447,7 @@ function AdminPage({ params }) {
                     React.createElement("select", { className: "input", value: catEdit.icon, onChange: e => setCatEdit({ ...catEdit, icon: e.target.value }) }, ['gift', 'gamepad', 'tv', 'cart', 'phone', 'coins', 'cloud', 'zap', 'star'].map(i => React.createElement("option", { key: i }, i)))))));
 }
 function SettingsPanel() {
-    const { report, ...siteSettings } = db.settings;
+    const { report, supportTelegram, supportWhatsApp, ...siteSettings } = db.settings;
     const [f, setF] = useState({ ...siteSettings, campaignCode: siteSettings.campaignCode ?? 'YALDA25', rates: { ...siteSettings.rates } });
     const set = (k, v) => setF(x => ({ ...x, [k]: v }));
     const save = () => { const patch = { ...f, usdRate: parseNum(f.rates.USD), lowStock: parseNum(f.lowStock), reserveMinutes: Math.max(1, parseNum(f.reserveMinutes)), paymentMinutes: Math.max(1, parseNum(f.paymentMinutes)), rates: Object.fromEntries(Object.entries(f.rates).map(([k, v]) => [k, parseNum(v)])) }; S.settings.save(patch); ok(t('saved')); };
@@ -4414,7 +4492,8 @@ function SettingsPanel() {
                     React.createElement("input", { className: "input num", value: f.reserveMinutes, onChange: e => set('reserveMinutes', e.target.value) })),
                 React.createElement(Field, { label: t('payment_minutes') },
                     React.createElement("input", { className: "input num", value: f.paymentMinutes, onChange: e => set('paymentMinutes', e.target.value) })))),
-        React.createElement(Btn, { kind: "p", icon: "check", onClick: save }, t('save_changes')));
+        React.createElement(Btn, { kind: "p", icon: "check", onClick: save }, t('save_changes')),
+        React.createElement(SupportContactsPanel, null));
 }
 /* ─────────────────────────── INVENTORY OPERATOR ─────────────────────────── */
 function InventoryPage() {
@@ -4587,6 +4666,7 @@ function SupportPage() {
             React.createElement(Icon, { n: ic, s: 22, c: "text-vio2" }),
             React.createElement("div", { className: "text-[.7rem] text-muted mt-3" }, l),
             React.createElement("div", { className: cx('font-bold text-[.85rem] mt-1', ltr && 'ltr num'), dir: ltr ? 'ltr' : undefined }, db.meta.lang === 'fa' && ltr ? faDigits(v) : v)))),
+        contactLinks(s).length > 0 && React.createElement("div", { className: "grid sm:grid-cols-2 gap-4 mb-8" }, contactLinks(s).map(c => React.createElement("a", { key: c.label, href: c.href, target: "_blank", rel: "noopener noreferrer", className: "panel p-5 hover:border-vio/50" }, React.createElement(Icon, { n: "phone", s: 22, c: "text-vio2" }), React.createElement("div", { className: "text-[.7rem] text-muted mt-3" }, c.label), React.createElement("div", { className: "font-bold ltr mt-1", dir: "ltr" }, c.value)))),
         u ? React.createElement("div", { className: "panel p-6 max-w-xl space-y-3" },
             React.createElement("h3", { className: "font-extrabold flex items-center gap-2" },
                 React.createElement(Icon, { n: "ticket", s: 17, c: "text-vio2" }),
