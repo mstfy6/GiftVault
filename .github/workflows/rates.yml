@@ -1,0 +1,35 @@
+name: Refresh toman rates
+on:
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rates.yml'
+      - '.github/scripts/rates.mjs'
+
+permissions:
+  contents: write
+concurrency: giftvault-rates
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate market rates
+        run: node .github/scripts/rates.mjs "$RUNNER_TEMP/rates.json"
+      - name: Publish snapshot on the rates branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/fx-data; then
+            git fetch --depth=1 origin refs/heads/fx-data
+            git switch -c fx-data FETCH_HEAD
+          else
+            git switch --orphan fx-data
+          fi
+          cp "$RUNNER_TEMP/rates.json" rates.json
+          git add rates.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh market rates"
+          git push origin HEAD:refs/heads/fx-data
